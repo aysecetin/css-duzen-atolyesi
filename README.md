@@ -8,7 +8,7 @@
 
 **An interactive playground for Flexbox and Grid, in Turkish.** Change a property, watch the boxes move, copy the CSS. Click a box to tweak one item on its own.
 
-*[Türkçe açıklama aşağıda](#türkçe)*
+**[Live demo](https://aysecetin.github.io/css-duzen-atolyesi/)** · *[Türkçe açıklama aşağıda](#türkçe)*
 
 <p align="center"><img src="docs/screenshot.png" width="760" alt="The workshop: a row of five colored boxes in a dashed preview, the generated CSS below it, and flex-direction, flex-wrap and justify-content controls on the left"></p>
 
@@ -37,9 +37,8 @@ The preview applies the generated declarations as inline styles, so the **browse
 - **Validation is `CSS.supports`.** It tells you if a value is valid CSS, not if it makes sense. `grid-template-columns: 1px` is valid and useless.
 - **Not covered yet:** `grid-template-areas`, named lines, subgrid, the `flex` shorthand (the tool writes longhands on purpose, they are easier to learn from), and per-item widths and heights. Items get a fixed minimum height so alignment is visible.
 - **Accessibility:** controls are real radio groups, ranges and inputs with labels. The preview boxes are buttons with `aria-pressed`. Tabs follow the tablist pattern with arrow-key switching. I have not yet tested it systematically with a keyboard or a screen reader.
-- **No live demo yet.** For now you run it locally.
 
-## Run it
+## Run it locally
 
 ```bash
 npm install
@@ -47,6 +46,8 @@ npm run dev      # development server
 npm test         # CSS generation tests (12)
 npm run build    # type-check and production build
 ```
+
+Every push to `main` runs the tests and deploys the site to GitHub Pages ([`deploy.yml`](.github/workflows/deploy.yml)).
 
 ---
 
@@ -79,9 +80,8 @@ Her kontrol bir kez, veri olarak [`src/spec.ts`](src/spec.ts) dosyasında tanım
 - **Doğrulama `CSS.supports` ile yapılır.** Değerin geçerli CSS olup olmadığını söyler, anlamlı olup olmadığını söylemez. `grid-template-columns: 1px` geçerlidir ve işe yaramaz.
 - **Henüz yok:** `grid-template-areas`, adlandırılmış çizgiler, subgrid, `flex` kısaltması (araç bilerek ayrı özellikleri yazar, onlardan öğrenmek daha kolay) ve öğe başına genişlik/yükseklik. Hizalama görünsün diye öğelere sabit bir en küçük yükseklik verilir.
 - **Erişilebilirlik:** Kontroller etiketli gerçek radyo grupları, kaydırıcılar ve giriş alanlarıdır. Önizleme kutuları `aria-pressed` taşıyan düğmelerdir. Sekmeler tablist düzenini izler ve ok tuşlarıyla geçilir. Klavye ve ekran okuyucu kullanımını henüz sistematik olarak denemedim.
-- **Canlı demo henüz yok.** Şimdilik yerelde çalıştırılıyor.
 
-### Çalıştırma
+### Yerelde çalıştırma
 
 ```bash
 npm install
@@ -89,3 +89,5 @@ npm run dev      # geliştirme sunucusu
 npm test         # CSS üretim testleri (12)
 npm run build    # tip denetimi ve üretim derlemesi
 ```
+
+`main`'e her gönderimde testler çalışır ve site GitHub Pages'e yayınlanır ([`deploy.yml`](.github/workflows/deploy.yml)).
