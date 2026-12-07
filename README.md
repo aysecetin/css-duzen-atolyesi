@@ -1,0 +1,91 @@
+# CSS Düzen Atölyesi / CSS Layout Workshop
+
+[![CI](https://github.com/aysecetin/css-duzen-atolyesi/actions/workflows/ci.yml/badge.svg)](https://github.com/aysecetin/css-duzen-atolyesi/actions/workflows/ci.yml)
+![React 19](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-12-brightgreen)
+
+**An interactive playground for Flexbox and Grid, in Turkish.** Change a property, watch the boxes move, copy the CSS. Click a box to tweak one item on its own.
+
+*[Türkçe açıklama aşağıda](#türkçe)*
+
+<p align="center"><img src="docs/screenshot.png" width="760" alt="The workshop: a row of five colored boxes in a dashed preview, the generated CSS below it, and flex-direction, flex-wrap and justify-content controls on the left"></p>
+
+Most Flexbox and Grid references are either a wall of property names or a game with a fixed goal. This is neither: it is a sandbox where every control explains what the current value does, in plain Turkish, and the code on screen is exactly what you would paste into a stylesheet. It is the interactive companion to my Medium writing on CSS layout ([profile](https://medium.com/@aysecetin)). React 19, TypeScript, Vite, Vitest. No runtime dependencies besides React.
+
+## What you can do
+
+- **Flexbox:** `flex-direction`, `flex-wrap`, `justify-content`, `align-items`, `align-content`, `gap` on the container. `order`, `flex-grow`, `flex-shrink`, `flex-basis`, `align-self` on the selected item.
+- **Grid:** `grid-template-columns`, `grid-template-rows`, `row-gap`, `column-gap`, `justify-items`, `align-items`, `justify-content`, `align-content`, `grid-auto-flow` on the container. Column span, row span, `justify-self`, `align-self` on the selected item.
+- **Read each value.** Under every control a sentence says what the selected value does, for example `space-around`: *each item gets equal space on both sides, so edge gaps are half the gaps between items*.
+- **Get told when a property does nothing.** `align-content` with `flex-wrap: nowrap`, or `justify-content` on a grid whose columns are all `1fr`, have no visible effect. The tool says so and tells you what to change, because that moment confuses almost every beginner.
+- **Copy real CSS.** Only values that differ from the default are written. Equal `row-gap` and `column-gap` collapse into one `gap`. Per-item changes come out as `.item:nth-child(n)` rules.
+- **Start from a preset** (centering, a nav bar, wrapping rows, a card grid, a two-column layout) and change it from there.
+- **Type your own track lists** such as `repeat(auto-fill, minmax(100px, 1fr))`. Invalid values are rejected and the last valid one stays.
+
+## How it is built
+
+Every control is described once, as data, in [`src/spec.ts`](src/spec.ts): property name, default, options with their Turkish explanations, and an optional hint function. The interface in [`src/App.tsx`](src/App.tsx) and [`src/Controls.tsx`](src/Controls.tsx) renders whatever the spec lists, and [`src/css.ts`](src/css.ts) turns values into declarations. Adding a property means adding one object.
+
+The preview applies the generated declarations as inline styles, so the **browser's own layout engine** does the work. Nothing is simulated, which is why what you see is what real CSS does.
+
+## Decisions and limitations
+
+- **The code panel and the preview share one source.** Both come from the same `containerDecls` / `itemDecls` functions, so the shown CSS cannot drift from what is drawn. Tests cover the output format.
+- **Defaults are left out.** `align-items: stretch` is the default behaviour, so it is not written. This keeps the snippet short and shows only what you changed.
+- **Validation is `CSS.supports`.** It tells you if a value is valid CSS, not if it makes sense. `grid-template-columns: 1px` is valid and useless.
+- **Not covered yet:** `grid-template-areas`, named lines, subgrid, the `flex` shorthand (the tool writes longhands on purpose, they are easier to learn from), and per-item widths and heights. Items get a fixed minimum height so alignment is visible.
+- **Accessibility:** controls are real radio groups, ranges and inputs with labels. The preview boxes are buttons with `aria-pressed`. Tabs follow the tablist pattern with arrow-key switching. I have not yet tested it systematically with a keyboard or a screen reader.
+- **No live demo yet.** For now you run it locally.
+
+## Run it
+
+```bash
+npm install
+npm run dev      # development server
+npm test         # CSS generation tests (12)
+npm run build    # type-check and production build
+```
+
+---
+
+## Türkçe
+
+**Flexbox ve Grid için Türkçe, interaktif bir oyun alanı.** Bir özelliği değiştirin, kutuların nasıl hareket ettiğini izleyin, hazır CSS'i kopyalayın. Bir kutuya tıklayarak yalnızca o öğenin ayarlarını da değiştirebilirsiniz.
+
+Flexbox ve Grid kaynaklarının çoğu ya uzun bir özellik listesi ya da hedefi sabit bir oyun. Bu ikisi de değil: her kontrolün altında seçili değerin ne yaptığı sade Türkçeyle yazılı, ekrandaki kod da stil dosyanıza olduğu gibi yapıştırabileceğiniz koddur. [Medium'daki CSS yazılarımın](https://medium.com/@aysecetin) interaktif eşlikçisi olarak yaptım. Yığın: React 19, TypeScript, Vite ve Vitest. React dışında çalışma zamanı bağımlılığı yok.
+
+### Neler yapabilirsiniz
+
+- **Flexbox:** Kapsayıcıda `flex-direction`, `flex-wrap`, `justify-content`, `align-items`, `align-content`, `gap`. Seçili öğede `order`, `flex-grow`, `flex-shrink`, `flex-basis`, `align-self`.
+- **Grid:** Kapsayıcıda `grid-template-columns`, `grid-template-rows`, `row-gap`, `column-gap`, `justify-items`, `align-items`, `justify-content`, `align-content`, `grid-auto-flow`. Seçili öğede sütun ve satır kaplama (span), `justify-self`, `align-self`.
+- **Her değerin ne yaptığını okuyun.** Her kontrolün altında seçili değerin açıklaması görünür. Örneğin `space-around`: *her öğenin iki yanına eşit boşluk gelir, kenar boşlukları aralardakinin yarısı kadardır*.
+- **Bir özellik hiçbir şey yapmadığında uyarı alın.** `flex-wrap: nowrap` iken `align-content`, ya da tüm sütunları `1fr` olan bir gridde `justify-content` görünür bir etki yapmaz. Araç bunu söyler ve neyi değiştirmeniz gerektiğini gösterir. Yeni başlayanların neredeyse hepsini şaşırtan an budur.
+- **Gerçek CSS'i kopyalayın.** Yalnızca varsayılandan farklı değerler yazılır. Eşit `row-gap` ve `column-gap` tek `gap` olur. Öğe ayarları `.item:nth-child(n)` kuralları olarak çıkar.
+- **Hazır bir düzenden başlayın:** ortalama, menü çubuğu, satır sonunda alta geçen satırlar, kart ızgarası, iki sütun. Sonra istediğiniz gibi değiştirin.
+- **Kendi sütun listenizi yazın**, örneğin `repeat(auto-fill, minmax(100px, 1fr))`. Geçersiz değerler reddedilir, son geçerli değer kalır.
+
+### Nasıl yapıldı
+
+Her kontrol bir kez, veri olarak [`src/spec.ts`](src/spec.ts) dosyasında tanımlıdır: özellik adı, varsayılan değer, Türkçe açıklamalı seçenekler ve isteğe bağlı bir uyarı fonksiyonu. Arayüz ([`src/App.tsx`](src/App.tsx), [`src/Controls.tsx`](src/Controls.tsx)) spec'te ne varsa onu çizer, [`src/css.ts`](src/css.ts) değerleri CSS bildirimlerine çevirir. Yeni bir özellik eklemek, tek bir nesne eklemek demektir.
+
+Önizleme, üretilen bildirimleri satır içi stil olarak uygular, yani işi **tarayıcının kendi yerleşim motoru** yapar. Hiçbir şey taklit edilmez. Gördüğünüz, gerçek CSS'in yaptığıdır.
+
+### Kararlar ve sınırlar
+
+- **Kod paneli ile önizleme aynı kaynaktan beslenir.** İkisi de aynı `containerDecls` / `itemDecls` fonksiyonlarından çıkar, yani gösterilen CSS çizilenden ayrışamaz. Çıktı biçimi testlerle korunuyor.
+- **Varsayılanlar yazılmaz.** `align-items: stretch` varsayılan davranıştır, bu yüzden koda girmez. Parça kısa kalır ve yalnızca değiştirdiğinizi gösterir.
+- **Doğrulama `CSS.supports` ile yapılır.** Değerin geçerli CSS olup olmadığını söyler, anlamlı olup olmadığını söylemez. `grid-template-columns: 1px` geçerlidir ve işe yaramaz.
+- **Henüz yok:** `grid-template-areas`, adlandırılmış çizgiler, subgrid, `flex` kısaltması (araç bilerek ayrı özellikleri yazar, onlardan öğrenmek daha kolay) ve öğe başına genişlik/yükseklik. Hizalama görünsün diye öğelere sabit bir en küçük yükseklik verilir.
+- **Erişilebilirlik:** Kontroller etiketli gerçek radyo grupları, kaydırıcılar ve giriş alanlarıdır. Önizleme kutuları `aria-pressed` taşıyan düğmelerdir. Sekmeler tablist düzenini izler ve ok tuşlarıyla geçilir. Klavye ve ekran okuyucu kullanımını henüz sistematik olarak denemedim.
+- **Canlı demo henüz yok.** Şimdilik yerelde çalıştırılıyor.
+
+### Çalıştırma
+
+```bash
+npm install
+npm run dev      # geliştirme sunucusu
+npm test         # CSS üretim testleri (12)
+npm run build    # tip denetimi ve üretim derlemesi
+```
