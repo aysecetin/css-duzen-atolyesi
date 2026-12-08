@@ -375,6 +375,7 @@ export interface Preset {
   name: string
   count: number
   values: Values
+  itemWidth?: number // bütün öğelere verilen genişlik (px)
 }
 
 export const PRESETS: Record<Mode, Preset[]> = {
@@ -385,7 +386,8 @@ export const PRESETS: Record<Mode, Preset[]> = {
       count: 4,
       values: { 'justify-content': 'space-between', 'align-items': 'center', gap: '16' },
     },
-    { name: 'Satır sonunda alta geç', count: 10, values: { 'flex-wrap': 'wrap', gap: '12' } },
+    // Genişlik olmadan küçük kutular geniş ekranda tek satıra sığar ve alta geçme görünmez.
+    { name: 'Satır sonunda alta geç', count: 10, itemWidth: 120, values: { 'flex-wrap': 'wrap', gap: '12' } },
   ],
   grid: [
     { name: 'Kart ızgarası', count: 8, values: { 'grid-template-columns': 'repeat(auto-fill, minmax(100px, 1fr))', 'row-gap': '12', 'column-gap': '12' } },

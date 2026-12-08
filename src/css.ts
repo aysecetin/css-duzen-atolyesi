@@ -39,8 +39,9 @@ function block(selector: string, decls: Decl[]): string {
 }
 
 /** Ekranda gösterilen, kopyalanabilir CSS. */
-export function toCss(mode: Mode, values: Values, items: Record<number, Values>): string {
+export function toCss(mode: Mode, values: Values, items: Record<number, Values>, itemWidth?: number): string {
   const parts = [block('.container', containerDecls(mode, values))]
+  if (itemWidth) parts.push(block('.item', [['width', `${itemWidth}px`]]))
   const indexes = Object.keys(items)
     .map(Number)
     .sort((a, b) => a - b)

@@ -72,6 +72,10 @@ describe('css üretimi', () => {
     expect(css.indexOf('nth-child(2)')).toBeLessThan(css.indexOf('nth-child(5)'))
   })
 
+  it('hazır düzen öğe genişliği verirse .item kuralı yazılır', () => {
+    expect(toCss('flex', flex(), {}, 120)).toContain('.item {\n  width: 120px;\n}')
+  })
+
   it('kebab-case özellik adı camelCase olur', () => {
     expect(kebabToCamel('grid-template-columns')).toBe('gridTemplateColumns')
     expect(toStyle([['flex-grow', '2']])).toEqual({ flexGrow: '2' })

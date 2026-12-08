@@ -73,10 +73,11 @@ function Playground({ mode }: { mode: Mode }) {
   const [selected, setSelected] = useState(0)
   const [items, setItems] = useState<Record<number, Values>>({})
   const [copied, setCopied] = useState(false)
+  const [itemWidth, setItemWidth] = useState<number>()
 
   const sel = Math.min(selected, count - 1)
   const itemValues = { ...initialValues(spec.item), ...items[sel] }
-  const css = toCss(mode, values, items)
+  const css = toCss(mode, values, items, itemWidth)
 
   const setItem = (prop: string, value: string) =>
     setItems((prev) => ({ ...prev, [sel]: { ...prev[sel], [prop]: value } }))
@@ -86,6 +87,7 @@ function Playground({ mode }: { mode: Mode }) {
     setItems({})
     setCount(mode === 'flex' ? 5 : 7)
     setSelected(0)
+    setItemWidth(undefined)
   }
 
   const copy = async () => {
@@ -114,6 +116,7 @@ function Playground({ mode }: { mode: Mode }) {
               setCount(p.count)
               setItems({})
               setSelected(0)
+              setItemWidth(p.itemWidth)
             }}
           >
             {p.name}
@@ -165,6 +168,7 @@ function Playground({ mode }: { mode: Mode }) {
                 className={`item c${i % 6}${i === sel ? ' selected' : ''}`}
                 style={{
                   minHeight: mode === 'flex' ? itemHeight(i) : 44,
+                  width: itemWidth,
                   ...(toStyle(itemDecls(mode, items[i])) as React.CSSProperties),
                 }}
                 aria-pressed={i === sel}
