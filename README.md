@@ -44,6 +44,15 @@ For example, to build a page layout: open Grid, choose *Sayfa iskeleti*, then ed
 - **Start from a preset** (centering, a nav bar, wrapping rows, a card grid, a two-column layout, a page skeleton for wide and narrow screens, named grid lines) and change it from there.
 - **Type your own track lists and layouts** such as `repeat(auto-fill, minmax(100px, 1fr))`, or draw a page with `grid-template-areas`. Invalid values are rejected and the last valid one stays. For a broken area drawing the tool also says why: a non-rectangular area, uneven rows or a missing quote.
 
+## Color themes
+
+Three themes, each with a light and a dark version that follows your device. The one above is the default, *Mor-pembe* (light). Below, *Gece mavisi* and *Turkuaz* in dark mode, on the Grid tab.
+
+<p align="center">
+  <img src="docs/screenshot-mavi.png" width="378" alt="Night blue theme: a page layout with header, nav, main and footer areas and the matching grid-template-areas code">
+  <img src="docs/screenshot-turkuaz.png" width="378" alt="Turquoise theme: eight cards in an auto-fill grid and the matching CSS">
+</p>
+
 ## How it is built
 
 Every control is described once, as data, in [`src/spec.ts`](src/spec.ts): property name, default, options with their Turkish explanations, and an optional hint function. The interface ([`src/Playground.tsx`](src/Playground.tsx), [`src/Learn.tsx`](src/Learn.tsx), [`src/Controls.tsx`](src/Controls.tsx)) renders whatever the spec lists, [`src/css.ts`](src/css.ts) turns values into declarations, [`src/areas.ts`](src/areas.ts) explains why an area drawing is invalid, and [`src/exercises.ts`](src/exercises.ts) holds the exercises. Adding a property means adding one object.
@@ -106,6 +115,15 @@ Atölyede üç sekme var.
 - **Gerçek CSS'i kopyalayın.** Yalnızca varsayılandan farklı değerler yazılır. Eşit `row-gap` ve `column-gap` tek `gap` olur. Öğe ayarları `.item:nth-child(n)` kuralları olarak çıkar.
 - **Hazır bir düzenden başlayın:** ortalama, menü çubuğu, satır sonunda alta geçen satırlar, kart ızgarası, iki sütun, geniş ve dar ekran için sayfa iskeleti, adlandırılmış çizgiler. Sonra istediğiniz gibi değiştirin.
 - **Kendi sütun listenizi ve düzeninizi yazın**, örneğin `repeat(auto-fill, minmax(100px, 1fr))` ya da `grid-template-areas` ile bir sayfa çizimi. Geçersiz değerler reddedilir, son geçerli değer kalır. Bozuk bir alan çiziminde araç nedenini de söyler: dikdörtgen olmayan alan, eşit olmayan satırlar ya da unutulan tırnak.
+
+### Renk temaları
+
+Üç tema var, her birinin cihaz ayarına uyan açık ve koyu hali bulunuyor. Yukarıdaki görsel varsayılan tema olan Mor-pembe (açık). Aşağıda Grid sekmesinde, koyu modda Gece mavisi ve Turkuaz.
+
+<p align="center">
+  <img src="docs/screenshot-mavi.png" width="378" alt="Gece mavisi teması: header, nav, main ve footer alanlarından oluşan sayfa düzeni ve grid-template-areas kodu">
+  <img src="docs/screenshot-turkuaz.png" width="378" alt="Turkuaz teması: auto-fill ızgarasında sekiz kart ve CSS kodu">
+</p>
 
 ### Nasıl yapıldı
 
