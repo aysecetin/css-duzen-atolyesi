@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EXERCISES, isDone } from './exercises'
+import { EXERCISES, PATH, isDone, nextStage } from './exercises'
 import { SPEC, initialValues } from './spec'
 import type { Mode, Values } from './spec'
 
@@ -28,4 +28,13 @@ describe('alıştırmalar', () => {
       })
     }
   }
+})
+
+describe('alıştırma yolu', () => {
+  it('sıradaki etap, ilk çözülmemiş olandır', () => {
+    expect(nextStage([])).toBe(0)
+    expect(nextStage(['ortala', 'menu'])).toBe(2)
+    expect(nextStage(['menu'])).toBe(0)
+    expect(nextStage(PATH.map(({ ex }) => ex.id))).toBe(PATH.length)
+  })
 })

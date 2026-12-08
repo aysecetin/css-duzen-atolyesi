@@ -141,3 +141,12 @@ export const EXERCISES: Record<Mode, Exercise[]> = {
     },
   ],
 }
+
+/** Alıştırma sekmesindeki yolun sırası: önce Flexbox, sonra Grid. */
+export const PATH = (['flex', 'grid'] as Mode[]).flatMap((mode) => EXERCISES[mode].map((ex) => ({ mode, ex })))
+
+/** Sırada çözülecek etap. Hepsi çözüldüyse PATH.length döner. Sonraki etaplar kilitlidir. */
+export function nextStage(solved: string[]): number {
+  const i = PATH.findIndex(({ ex }) => !solved.includes(ex.id))
+  return i === -1 ? PATH.length : i
+}

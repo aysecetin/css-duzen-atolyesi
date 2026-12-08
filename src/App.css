@@ -37,7 +37,7 @@ code { font-family: ui-monospace, monospace; }
 
 .layout { display: grid; grid-template-columns: 360px 1fr; gap: 1.5rem; align-items: start; }
 @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .stage { order: -1; } }
-@media (max-width: 900px) { .guided .layout { grid-template-columns: 1fr; } .views span { display: none; } }
+@media (max-width: 900px) { .guided .layout { grid-template-columns: 1fr; } .chapter li { margin-left: 4%; } .chapter li:nth-child(even) { margin-left: 18%; } }
 .controls { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .25rem 1rem 1rem; }
 .controls h2, .stage h2 { margin-top: 1rem; }
 
@@ -98,20 +98,31 @@ textarea.text { resize: vertical; line-height: 1.5; margin-bottom: 0; }
 .width-row { display: flex; align-items: center; gap: .75rem; font-size: .85rem; color: var(--muted); margin-bottom: .35rem; }
 .width-row input { flex: 1; accent-color: var(--accent); }
 .width-row output { min-width: 5ch; text-align: right; font-variant-numeric: tabular-nums; }
-.preset[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: var(--accent-fg); }
-.views { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .75rem; }
-.views button { font: inherit; text-align: left; padding: .6rem .9rem; border: 2px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); cursor: pointer; }
-.views button[aria-pressed='true'] { border-color: var(--accent); }
-.views span { display: block; font-size: .8rem; color: var(--muted); }
-
+.progress { display: flex; align-items: center; gap: .75rem; max-width: 480px; margin: 0 auto 1rem; font-size: .85rem; color: var(--muted); }
+.progress progress { flex: 1; height: .7rem; appearance: none; border: 0; border-radius: 999px; overflow: hidden; background: var(--line); }
+.progress progress::-webkit-progress-bar { background: var(--line); }
+.progress progress::-webkit-progress-value { background: #3d8b40; }
+.progress progress::-moz-progress-bar { background: #3d8b40; }
+.chapter, .finish { max-width: 480px; margin: 0 auto 1.5rem; }
+.chapter h2 { text-align: center; }
+.chapter ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .75rem; }
+/* Duraklar sağa sola kayarak bir yol gibi görünür. */
+.chapter li { margin-left: 18%; }
+.chapter li:nth-child(even) { margin-left: 38%; }
+.node { display: flex; align-items: center; gap: .75rem; font: inherit; font-weight: 600; text-align: left; background: none; border: 0; padding: 0; color: var(--fg); cursor: pointer; }
+.node small { display: block; font-weight: 400; color: var(--muted); }
+.dot { flex: none; width: 4rem; height: 4rem; border-radius: 50%; display: grid; place-items: center; font-size: 1.4rem; background: var(--card); border: 3px solid var(--line); box-shadow: 0 4px 0 var(--line); }
+.node.current .dot { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.node.ok .dot { background: #3d8b40; border-color: #3d8b40; color: #fff; }
+.node.locked { cursor: default; color: var(--muted); }
+.learn > .preset { display: block; margin: 0 auto; }
+.guided > .preset { margin-bottom: .75rem; }
 .guided .layout { grid-template-columns: 400px 1fr; }
-.guided .mode-about { display: none; }
 .step-body { flex: 1; min-width: 0; }
 .step-control { margin-top: .5rem; font-weight: 400; }
 .step-control .control { padding: .25rem 0 0; border: 0; }
 .step-control .control legend { float: none; }
 .step-control .about { display: none; }
-.guided .item.selected { border-color: transparent; }
 .guide { background: var(--card); border: 2px solid var(--accent); border-radius: 12px; padding: .25rem 1rem 1rem; }
 .guide h2 { margin: .6rem 0 .25rem; }
 .guide p { margin: 0 0 .75rem; }

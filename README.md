@@ -4,7 +4,7 @@
 ![React 19](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-27-brightgreen)
+![Tests](https://img.shields.io/badge/tests-28-brightgreen)
 
 **An interactive playground for Flexbox and Grid, in Turkish.** Change a property, watch the boxes move, copy the CSS. Click a box to tweak one item on its own.
 
@@ -18,24 +18,24 @@ Most Flexbox and Grid references are either a wall of property names or a game w
 
 Nothing to install: open the [live demo](https://aysecetin.github.io/css-duzen-atolyesi/). The interface is in Turkish, so button names are given as they appear on screen.
 
-Pick a tab (Flexbox or Grid), then one of two views:
+The workshop has three tabs.
 
-**Adım adım öğren** (step by step, the default). Short exercises, four per tab. Each shows only the setting you need, right under the step, and ticks it off when done.
+**Alıştırma** (practice). New to CSS layout? Start here: a path of eight short stages, Flexbox first, then Grid. Each stage shows only the setting you need, right under the step. Finishing one unlocks the next, and your progress stays in your browser.
 
-**Serbest dene** (free play). All settings and presets:
+**Flexbox** and **Grid** (free play), with all settings and presets:
 
 1. **Start from a preset** in the *Hazır düzenler* row, or change the container controls yourself.
 2. **Change one property at a time** and watch the preview. The sentence under the control says what the value does.
 3. **Click a box** to edit that item alone. Its controls are under *Seçili öğe*, below the CSS. *Öğe sayısı* adds or removes boxes.
 4. **Copy the CSS** with *Kopyala*. *Sıfırla* returns the tab to its starting state.
 
-For example, to build a page layout: open Grid, switch to *Serbest dene*, choose *Sayfa iskeleti*, then edit the drawing in `grid-template-areas`.
+For example, to build a page layout: open Grid, choose *Sayfa iskeleti*, then edit the drawing in `grid-template-areas`.
 
 ## What you can do
 
 - **Flexbox:** `flex-direction`, `flex-wrap`, `justify-content`, `align-items`, `align-content`, `gap` on the container. `order`, `flex-grow`, `flex-shrink`, `flex-basis`, `align-self` on the selected item.
 - **Grid:** `grid-template-columns`, `grid-template-rows`, `grid-template-areas`, `row-gap`, `column-gap`, `justify-items`, `align-items`, `justify-content`, `align-content`, `grid-auto-flow` on the container. `grid-area`, placement by line number or name, column span, row span, `justify-self`, `align-self` on the selected item.
-- **Follow guided exercises,** four per tab, with instant feedback.
+- **Follow eight staged exercises** in the practice tab, with instant feedback.
 - **Narrow the preview** with a slider to see how a layout adapts.
 - **Read each value.** Under every control a sentence says what the selected value does, for example `space-around`: *each item gets equal space on both sides, so edge gaps are half the gaps between items*.
 - **Get told when a property does nothing.** `align-content` with `flex-wrap: nowrap`, or `justify-content` on a grid whose columns are all `1fr`, have no visible effect. The tool says so and tells you what to change, because that moment confuses almost every beginner.
@@ -45,7 +45,7 @@ For example, to build a page layout: open Grid, switch to *Serbest dene*, choose
 
 ## How it is built
 
-Every control is described once, as data, in [`src/spec.ts`](src/spec.ts): property name, default, options with their Turkish explanations, and an optional hint function. The interface in [`src/App.tsx`](src/App.tsx) and [`src/Controls.tsx`](src/Controls.tsx) renders whatever the spec lists, [`src/css.ts`](src/css.ts) turns values into declarations, [`src/areas.ts`](src/areas.ts) explains why an area drawing is invalid, and [`src/exercises.ts`](src/exercises.ts) holds the exercises. Adding a property means adding one object.
+Every control is described once, as data, in [`src/spec.ts`](src/spec.ts): property name, default, options with their Turkish explanations, and an optional hint function. The interface ([`src/Playground.tsx`](src/Playground.tsx), [`src/Learn.tsx`](src/Learn.tsx), [`src/Controls.tsx`](src/Controls.tsx)) renders whatever the spec lists, [`src/css.ts`](src/css.ts) turns values into declarations, [`src/areas.ts`](src/areas.ts) explains why an area drawing is invalid, and [`src/exercises.ts`](src/exercises.ts) holds the exercises. Adding a property means adding one object.
 
 The preview applies the generated declarations as inline styles, so the **browser's own layout engine** does the work. Nothing is simulated, which is why what you see is what real CSS does.
 
@@ -62,7 +62,7 @@ The preview applies the generated declarations as inline styles, so the **browse
 ```bash
 npm install
 npm run dev      # development server
-npm test         # CSS generation, area validation and exercise tests (27)
+npm test         # CSS generation, area validation and exercise tests (28)
 npm run build    # type-check and production build
 ```
 
@@ -80,24 +80,24 @@ Flexbox ve Grid kaynaklarının çoğu ya uzun bir özellik listesi ya da hedefi
 
 Kurulum gerekmez, [canlı demoyu](https://aysecetin.github.io/css-duzen-atolyesi/) açın.
 
-Bir sekme (Flexbox ya da Grid), sonra iki görünümden birini seçin:
+Atölyede üç sekme var.
 
-**Adım adım öğren** (açılışta bu gelir). Her sekmede dört kısa alıştırma. Yalnızca gereken ayar, adımın hemen altında görünür; yapınca işaretlenir.
+**Alıştırma.** CSS düzenine yeniyseniz buradan başlayın: önce Flexbox, sonra Grid olmak üzere sekiz kısa etaplık bir yol. Her etapta yalnızca gereken ayar, adımın hemen altında görünür. Bir etabı bitirince sıradaki açılır; ilerleme tarayıcınızda saklanır.
 
-**Serbest dene.** Bütün ayarlar ve hazır düzenler:
+**Flexbox** ve **Grid.** Bütün ayarlar ve hazır düzenlerle serbest deneme:
 
 1. **"Hazır düzenler" satırından bir örnekle başlayın** ya da kapsayıcı ayarlarını kendiniz değiştirin.
 2. **Her seferinde tek bir özelliği değiştirin** ve önizlemeyi izleyin. Kontrolün altındaki cümle o değerin ne yaptığını söyler.
 3. **Bir kutuya tıklayarak** yalnızca o öğeyi ayarlayın. Ayarları CSS'in altındaki "Seçili öğe" bölümündedir. "Öğe sayısı" ile kutu ekleyip çıkarabilirsiniz.
 4. **"Kopyala" ile CSS'i alın.** "Sıfırla" sekmeyi başlangıç haline döndürür.
 
-Örneğin sayfa düzeni kurmak için: Grid sekmesini açın, "Serbest dene"ye geçin, "Sayfa iskeleti"ni seçin, sonra `grid-template-areas` kutusundaki çizimi değiştirin.
+Örneğin sayfa düzeni kurmak için: Grid sekmesini açın, "Sayfa iskeleti"ni seçin, sonra `grid-template-areas` kutusundaki çizimi değiştirin.
 
 ### Neler yapabilirsiniz
 
 - **Flexbox:** Kapsayıcıda `flex-direction`, `flex-wrap`, `justify-content`, `align-items`, `align-content`, `gap`. Seçili öğede `order`, `flex-grow`, `flex-shrink`, `flex-basis`, `align-self`.
 - **Grid:** Kapsayıcıda `grid-template-columns`, `grid-template-rows`, `grid-template-areas`, `row-gap`, `column-gap`, `justify-items`, `align-items`, `justify-content`, `align-content`, `grid-auto-flow`. Seçili öğede `grid-area`, çizgi numarası ya da adıyla yerleştirme, sütun ve satır kaplama (span), `justify-self`, `align-self`.
-- **Alıştırmaları yapın:** her sekmede dört tane, anında geri bildirimle.
+- **Alıştırmaları yapın:** alıştırma sekmesinde sekiz etap, anında geri bildirimle.
 - **Önizlemeyi daraltın:** bir sürgüyle düzenin nasıl uyum sağladığını görün.
 - **Her değerin ne yaptığını okuyun.** Her kontrolün altında seçili değerin açıklaması görünür. Örneğin `space-around`: *her öğenin iki yanına eşit boşluk gelir, kenar boşlukları aralardakinin yarısı kadardır*.
 - **Bir özellik hiçbir şey yapmadığında uyarı alın.** `flex-wrap: nowrap` iken `align-content`, ya da tüm sütunları `1fr` olan bir gridde `justify-content` görünür bir etki yapmaz. Araç bunu söyler ve neyi değiştirmeniz gerektiğini gösterir. Yeni başlayanların neredeyse hepsini şaşırtan an budur.
@@ -107,7 +107,7 @@ Bir sekme (Flexbox ya da Grid), sonra iki görünümden birini seçin:
 
 ### Nasıl yapıldı
 
-Her kontrol bir kez, veri olarak [`src/spec.ts`](src/spec.ts) dosyasında tanımlıdır: özellik adı, varsayılan değer, Türkçe açıklamalı seçenekler ve isteğe bağlı bir uyarı fonksiyonu. Arayüz ([`src/App.tsx`](src/App.tsx), [`src/Controls.tsx`](src/Controls.tsx)) spec'te ne varsa onu çizer, [`src/css.ts`](src/css.ts) değerleri CSS bildirimlerine çevirir, [`src/areas.ts`](src/areas.ts) bir alan çiziminin neden geçersiz olduğunu açıklar, alıştırmalar da [`src/exercises.ts`](src/exercises.ts) dosyasındadır. Yeni bir özellik eklemek, tek bir nesne eklemek demektir.
+Her kontrol bir kez, veri olarak [`src/spec.ts`](src/spec.ts) dosyasında tanımlıdır: özellik adı, varsayılan değer, Türkçe açıklamalı seçenekler ve isteğe bağlı bir uyarı fonksiyonu. Arayüz ([`src/Playground.tsx`](src/Playground.tsx), [`src/Learn.tsx`](src/Learn.tsx), [`src/Controls.tsx`](src/Controls.tsx)) spec'te ne varsa onu çizer, [`src/css.ts`](src/css.ts) değerleri CSS bildirimlerine çevirir, [`src/areas.ts`](src/areas.ts) bir alan çiziminin neden geçersiz olduğunu açıklar, alıştırmalar da [`src/exercises.ts`](src/exercises.ts) dosyasındadır. Yeni bir özellik eklemek, tek bir nesne eklemek demektir.
 
 Önizleme, üretilen bildirimleri satır içi stil olarak uygular, yani işi **tarayıcının kendi yerleşim motoru** yapar. Hiçbir şey taklit edilmez. Gördüğünüz, gerçek CSS'in yaptığıdır.
 
@@ -124,7 +124,7 @@ Her kontrol bir kez, veri olarak [`src/spec.ts`](src/spec.ts) dosyasında tanım
 ```bash
 npm install
 npm run dev      # geliştirme sunucusu
-npm test         # CSS üretimi, alan doğrulama ve alıştırma testleri (27)
+npm test         # CSS üretimi, alan doğrulama ve alıştırma testleri (28)
 npm run build    # tip denetimi ve üretim derlemesi
 ```
 
