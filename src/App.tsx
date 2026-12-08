@@ -1,8 +1,10 @@
 import { useId, useState } from 'react'
 import { containerDecls, itemDecls, toCss, toStyle } from './css'
 import { ControlView } from './Controls'
+import { EXERCISES } from './exercises'
+import type { Exercise } from './exercises'
 import { PRESETS, SPEC, initialValues } from './spec'
-import type { Mode, Values } from './spec'
+import type { Mode, Preset, Values } from './spec'
 import './App.css'
 
 const TITLES: Record<Mode, string> = { flex: 'Flexbox', grid: 'Grid' }
@@ -74,6 +76,12 @@ function Playground({ mode }: { mode: Mode }) {
   const [items, setItems] = useState<Record<number, Values>>({})
   const [copied, setCopied] = useState(false)
   const [itemWidth, setItemWidth] = useState<number>()
+  const [width, setWidth] = useState(100) // önizleme genişliği (%)
+  const [exercise, setExercise] = useState<Exercise>()
+  const [solved, setSolved] = useState<string[]>([])
+
+  const done = exercise?.done(values, width) ?? false
+  if (exercise && done && !solved.includes(exercise.id)) setSolved([...solved, exercise.id])
 
   const sel = Math.min(selected, count - 1)
   const itemValues = { ...initialValues(spec.item), ...items[sel] }
@@ -86,13 +94,17 @@ function Playground({ mode }: { mode: Mode }) {
   const setItem = (prop: string, value: string) =>
     setItems((prev) => ({ ...prev, [sel]: { ...prev[sel], [prop]: value } }))
 
-  const reset = () => {
-    setValues(initialValues(spec.container))
-    setItems({})
-    setCount(mode === 'flex' ? 5 : 7)
+  const load = (layout: Omit<Preset, 'name'>, next?: Exercise) => {
+    setValues({ ...initialValues(spec.container), ...layout.values })
+    setCount(layout.count)
+    setItems(layout.items ?? {})
+    setItemWidth(layout.itemWidth)
     setSelected(0)
-    setItemWidth(undefined)
+    setWidth(100)
+    setExercise(next)
   }
+
+  const reset = () => load({ count: mode === 'flex' ? 5 : 7, values: {} })
 
   const copy = async () => {
     try {
@@ -109,19 +121,46 @@ function Playground({ mode }: { mode: Mode }) {
       <p className="mode-about">{ABOUT[mode]}</p>
 
       <div className="presets-row">
+        <span>Alıştırmalar:</span>
+        {EXERCISES[mode].map((ex, i) => (
+          <button
+            key={ex.id}
+            type="button"
+            className="preset"
+            aria-pressed={exercise?.id === ex.id}
+            onClick={() => load(ex.start, ex)}
+          >
+            {solved.includes(ex.id) ? '✓' : `${i + 1}.`} {ex.title}
+          </button>
+        ))}
+      </div>
+
+      {exercise && (
+        <section className="exercise" aria-label="Alıştırma">
+          <h2>{exercise.title}</h2>
+          <p>
+            <strong>Ne yapacaksınız:</strong> {exercise.task}
+          </p>
+          <p>
+            <strong>Ne değişecek:</strong> {exercise.expect}
+          </p>
+          <button type="button" className="preset" onClick={() => load(exercise.start, exercise)}>
+            Baştan başla
+          </button>
+          <button type="button" className="preset" onClick={() => setExercise(undefined)}>
+            Kapat
+          </button>
+        </section>
+      )}
+
+      <div className="presets-row">
         <span>Hazır düzenler:</span>
         {PRESETS[mode].map((p) => (
           <button
             key={p.name}
             type="button"
             className="preset"
-            onClick={() => {
-              setValues({ ...initialValues(spec.container), ...p.values })
-              setCount(p.count)
-              setItems(p.items ?? {})
-              setSelected(0)
-              setItemWidth(p.itemWidth)
-            }}
+            onClick={() => load(p)}
           >
             {p.name}
           </button>
@@ -160,30 +199,43 @@ function Playground({ mode }: { mode: Mode }) {
         </div>
 
         <div className="stage">
-          <div
-            className={`preview ${mode}`}
-            style={toStyle(containerDecls(mode, values)) as React.CSSProperties}
-            aria-label="Önizleme"
-          >
-            {Array.from({ length: count }, (_, i) => (
-              <button
-                // grid-area ile grid-column birlikteyken React birini kaldırınca diğerinin
-                // yarısı da silinir; ayar değişince öğeyi baştan çizmek bunu önler.
-                key={`${i}-${JSON.stringify(items[i])}`}
-                type="button"
-                className={`item c${i % 6}${i === sel ? ' selected' : ''}`}
-                style={{
-                  minHeight: mode === 'flex' ? itemHeight(i) : 44,
-                  width: itemWidth,
-                  ...(toStyle(itemDecls(mode, items[i])) as React.CSSProperties),
-                }}
-                aria-pressed={i === sel}
-                aria-label={`Öğe ${i + 1}${areaOf(i) ? `, ${areaOf(i)}` : ''}`}
-                onClick={() => setSelected(i)}
-              >
-                {areaOf(i) ?? i + 1}
-              </button>
-            ))}
+          <div className="pin">
+            {exercise && (
+              <p className={done ? 'status ok' : 'status'} role="status">
+                {done ? `Oldu ✓ ${exercise.why}` : 'Henüz olmadı.'}
+                {!done && <span className="status-task"> {exercise.task}</span>}
+              </p>
+            )}
+            <label className="width-row">
+              <span>Önizleme genişliği</span>
+              <input type="range" min={30} max={100} step={5} value={width} onChange={(e) => setWidth(Number(e.target.value))} />
+              <output>%{width}</output>
+            </label>
+            <div
+              className={`preview ${mode}`}
+              style={{ ...(toStyle(containerDecls(mode, values)) as React.CSSProperties), width: `${width}%` }}
+              aria-label="Önizleme"
+            >
+              {Array.from({ length: count }, (_, i) => (
+                <button
+                  // grid-area ile grid-column birlikteyken React birini kaldırınca diğerinin
+                  // yarısı da silinir; ayar değişince öğeyi baştan çizmek bunu önler.
+                  key={`${i}-${JSON.stringify(items[i])}`}
+                  type="button"
+                  className={`item c${i % 6}${i === sel ? ' selected' : ''}`}
+                  style={{
+                    minHeight: mode === 'flex' ? itemHeight(i) : 44,
+                    width: itemWidth,
+                    ...(toStyle(itemDecls(mode, items[i])) as React.CSSProperties),
+                  }}
+                  aria-pressed={i === sel}
+                  aria-label={`Öğe ${i + 1}${areaOf(i) ? `, ${areaOf(i)}` : ''}`}
+                  onClick={() => setSelected(i)}
+                >
+                  {areaOf(i) ?? i + 1}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="code-head">

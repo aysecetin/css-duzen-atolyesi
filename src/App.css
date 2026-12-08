@@ -76,20 +76,31 @@ textarea.text { resize: vertical; line-height: 1.5; margin-bottom: 0; }
 .code { margin: 0; background: #1b1913; color: #f2eee6; padding: 1rem; border-radius: 10px; overflow: auto; font-size: .85rem; min-height: 4rem; max-height: 22rem; }
 .item-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 1.5rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 1rem; }
 /* Ayarlar aşağıdayken de değişiklik görülsün diye önizleme ekranda kalır.
-   Kısa ekranlarda önizleme her yeri kaplayacağı için sabitlenmez. */
-@media (min-height: 600px) {
+   Kısa ekranlarda sabit alan her yeri kaplayacağı için sabitlenmez. */
+@media (min-height: 640px) {
   .stage { align-self: stretch; }
-  .preview { position: sticky; top: 8px; z-index: 1; }
+  .pin { position: sticky; top: 0; z-index: 1; background: var(--bg); padding: 8px 0 4px; }
   /* Klavyeyle odaklanan alan önizlemenin altında kalmasın. */
-  .stage :is(.code, .item-controls input) { scroll-margin-top: 340px; }
+  .stage :is(.code, .item-controls input) { scroll-margin-top: 440px; }
 }
-@media (min-height: 600px) and (max-width: 900px) {
+@media (min-height: 640px) and (max-width: 900px) {
   /* Tek sütunda önizleme kapsayıcı ayarları boyunca da kalsın diye .stage kutusu kaldırılır. */
   .layout { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .stage { display: contents; }
   .stage > * { order: -1; }
   .controls { margin-top: 1.5rem; }
-  .controls :is(input, textarea, button) { scroll-margin-top: 340px; }
+  .controls :is(input, textarea, button) { scroll-margin-top: 440px; }
 }
+.width-row { display: flex; align-items: center; gap: .75rem; font-size: .85rem; color: var(--muted); margin-bottom: .35rem; }
+.width-row input { flex: 1; accent-color: var(--accent); }
+.width-row output { min-width: 5ch; text-align: right; font-variant-numeric: tabular-nums; }
+.exercise { background: var(--card); border: 1px solid var(--accent); border-radius: 12px; padding: .25rem 1rem .75rem; margin-bottom: 1rem; }
+.exercise h2 { margin: .6rem 0 .25rem; }
+.exercise p { margin: .25rem 0; font-size: .9rem; }
+.exercise button { margin: .5rem .5rem 0 0; }
+.preset[aria-pressed='true'] { border-color: var(--accent); font-weight: 600; }
+.status { margin: 0 0 .4rem; font-size: .85rem; padding: .4rem .6rem; border-left: 3px solid var(--line); background: var(--card); }
+@media (max-width: 900px) { .status-task { display: none; } }
+.status.ok { border-left-color: #3d8b40; font-weight: 600; }
 footer { color: var(--muted); font-size: .85rem; margin-top: 2rem; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
