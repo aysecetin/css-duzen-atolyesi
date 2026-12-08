@@ -1,0 +1,36 @@
+/* Üç renk teması, her biri açık ve koyu. data-theme yoksa mor-pembe geçerli. */
+:root {
+  --bg: #fcf8fd; --fg: #231527; --muted: #75607a; --card: #fff; --line: #eaddee; --accent: #be185d; --accent-fg: #fff;
+  --code-bg: #231527; --code-fg: #faeefc;
+  --c0: #fbd5e8; --c1: #e6dafb; --c2: #d6e4fb; --c3: #fcdad6; --c4: #f3d6f8; --c5: #d3eef0;
+  --err: #b3261e;
+}
+:root[data-theme='mavi'] {
+  --bg: #f7f8fd; --fg: #171a2b; --muted: #5d627d; --card: #fff; --line: #dfe2f2; --accent: #4f46e5; --accent-fg: #fff;
+  --code-bg: #181b2e; --code-fg: #eef0ff;
+  --c0: #dcdefc; --c1: #d3ecf5; --c2: #e8dbfa; --c3: #f8dcec; --c4: #d6e5fd; --c5: #d5f0e8;
+}
+:root[data-theme='turkuaz'] {
+  --bg: #f4faf9; --fg: #10201f; --muted: #54706d; --card: #fff; --line: #d5e9e6; --accent: #0f766e; --accent-fg: #fff;
+  --code-bg: #132122; --code-fg: #e8f6f4;
+  --c0: #c9f0e9; --c1: #d4e8fa; --c2: #e2f0cd; --c3: #e8defa; --c4: #cdeef5; --c5: #f7ecc6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171019; --fg: #faeefc; --muted: #b79cbd; --card: #221726; --line: #3b2a41; --accent: #f472b6; --accent-fg: #2a0a1a;
+    --code-bg: #100b12; --code-fg: #faeefc;
+    --c0: #6b2350; --c1: #4a2d73; --c2: #25456e; --c3: #6b3030; --c4: #573066; --c5: #1f5255;
+    --err: #ff8a80;
+  }
+  :root[data-theme='mavi'] {
+    --bg: #0f1120; --fg: #eef0ff; --muted: #9aa0c3; --card: #181b2e; --line: #2c3050; --accent: #8b93ff; --accent-fg: #10122a;
+    --code-bg: #0a0c17; --code-fg: #eef0ff;
+    --c0: #2e3470; --c1: #1f4d5c; --c2: #4a2f6b; --c3: #5c2f4f; --c4: #2b4a7a; --c5: #1f5247;
+  }
+  :root[data-theme='turkuaz'] {
+    --bg: #0c1516; --fg: #e8f6f4; --muted: #8fb0ac; --card: #132122; --line: #25393a; --accent: #2dd4bf; --accent-fg: #062421;
+    --code-bg: #081011; --code-fg: #e8f6f4;
+    --c0: #155e57; --c1: #1e4a6b; --c2: #3f5a2a; --c3: #4b3a6b; --c4: #0f5265; --c5: #5a4a22;
+  }
+}

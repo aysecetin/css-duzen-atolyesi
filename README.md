@@ -37,6 +37,7 @@ For example, to build a page layout: open Grid, choose *Sayfa iskeleti*, then ed
 - **Grid:** `grid-template-columns`, `grid-template-rows`, `grid-template-areas`, `row-gap`, `column-gap`, `justify-items`, `align-items`, `justify-content`, `align-content`, `grid-auto-flow` on the container. `grid-area`, placement by line number or name, column span, row span, `justify-self`, `align-self` on the selected item.
 - **Follow eight staged exercises** in the practice tab, with instant feedback.
 - **Narrow the preview** with a slider to see how a layout adapts.
+- **Pick a color theme** (three, each with light and dark); the choice stays in your browser.
 - **Read each value.** Under every control a sentence says what the selected value does, for example `space-around`: *each item gets equal space on both sides, so edge gaps are half the gaps between items*.
 - **Get told when a property does nothing.** `align-content` with `flex-wrap: nowrap`, or `justify-content` on a grid whose columns are all `1fr`, have no visible effect. The tool says so and tells you what to change, because that moment confuses almost every beginner.
 - **Copy real CSS.** Only values that differ from the default are written. Equal `row-gap` and `column-gap` collapse into one `gap`. Per-item changes come out as `.item:nth-child(n)` rules.
@@ -99,6 +100,7 @@ Atölyede üç sekme var.
 - **Grid:** Kapsayıcıda `grid-template-columns`, `grid-template-rows`, `grid-template-areas`, `row-gap`, `column-gap`, `justify-items`, `align-items`, `justify-content`, `align-content`, `grid-auto-flow`. Seçili öğede `grid-area`, çizgi numarası ya da adıyla yerleştirme, sütun ve satır kaplama (span), `justify-self`, `align-self`.
 - **Alıştırmaları yapın:** alıştırma sekmesinde sekiz etap, anında geri bildirimle.
 - **Önizlemeyi daraltın:** bir sürgüyle düzenin nasıl uyum sağladığını görün.
+- **Renk teması seçin:** üç tema, her biri açık ve koyu. Seçim tarayıcınızda saklanır.
 - **Her değerin ne yaptığını okuyun.** Her kontrolün altında seçili değerin açıklaması görünür. Örneğin `space-around`: *her öğenin iki yanına eşit boşluk gelir, kenar boşlukları aralardakinin yarısı kadardır*.
 - **Bir özellik hiçbir şey yapmadığında uyarı alın.** `flex-wrap: nowrap` iken `align-content`, ya da tüm sütunları `1fr` olan bir gridde `justify-content` görünür bir etki yapmaz. Araç bunu söyler ve neyi değiştirmeniz gerektiğini gösterir. Yeni başlayanların neredeyse hepsini şaşırtan an budur.
 - **Gerçek CSS'i kopyalayın.** Yalnızca varsayılandan farklı değerler yazılır. Eşit `row-gap` ve `column-gap` tek `gap` olur. Öğe ayarları `.item:nth-child(n)` kuralları olarak çıkar.

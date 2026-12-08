@@ -1,6 +1,7 @@
 import { useId, useState } from 'react'
 import { Learn } from './Learn'
 import { Playground } from './Playground'
+import { ThemePicker } from './ThemePicker'
 import './App.css'
 
 type Tab = 'flex' | 'grid' | 'learn'
@@ -25,6 +26,7 @@ export default function App() {
           Bir ayarı değiştirin, kutuların nasıl hareket ettiğini görün. Yeniyseniz "Alıştırma" sekmesinden
           başlayın.
         </p>
+        <ThemePicker />
       </header>
 
       <div role="tablist" aria-label="Bölüm" className="tabs">
