@@ -11,7 +11,8 @@ export interface Option {
 }
 
 interface Base {
-  prop: string // CSS özellik adı
+  prop: string // CSS özellik adı (aynı özelliğe ikinci bir kontrol varsa ayırt edici bir anahtar)
+  css?: string // prop bir anahtarsa yazılacak CSS özelliği
   label: string
   about: string // özelliğin ne işe yaradığı
   def: string // CSS'teki başlangıç değeri: bu değerdeyse koda yazılmaz
@@ -209,8 +210,8 @@ const gridContainer: Control[] = [
     about: 'Sütunların sayısını ve genişliklerini tanımlar.',
     def: 'none',
     initial: 'repeat(3, 1fr)',
-    presets: ['repeat(3, 1fr)', '1fr 2fr', '100px 1fr 100px', 'repeat(3, 80px)', 'repeat(auto-fill, minmax(100px, 1fr))', '120px 1fr'],
-    note: '1fr, kalan alanın bir payı demektir. repeat(3, 1fr) üç eşit sütun yapar.',
+    presets: ['repeat(3, 1fr)', '1fr 2fr', '100px 1fr 100px', 'repeat(3, 80px)', 'repeat(auto-fill, minmax(100px, 1fr))', '120px 1fr', { label: 'Adlı çizgiler', value: '[full-start] 1fr [content-start] 2fr [content-end] 1fr [full-end]' }],
+    note: '1fr, kalan alanın bir payı demektir. repeat(3, 1fr) üç eşit sütun yapar. Köşeli parantezle çizgilere ad verebilirsiniz: [content-start] 1fr [content-end].',
   },
   {
     kind: 'text',
@@ -335,6 +336,9 @@ const gridContainer: Control[] = [
   },
 ]
 
+const lineOverrides = (v: Values, line: string) =>
+  (v[line] ?? 'auto') !== 'auto' ? 'Aşağıda çizgiyle bir değer verildiği için bu sürgünün etkisi yok.' : null
+
 const gridItem: Control[] = [
   {
     kind: 'text',
@@ -356,6 +360,17 @@ const gridItem: Control[] = [
     unit: '',
     note: 'span 2: öğe iki sütun genişliğinde olur.',
     format: (v) => `span ${v}`,
+    hint: (v) => lineOverrides(v, 'grid-column-line'),
+  },
+  {
+    kind: 'text',
+    prop: 'grid-column-line',
+    css: 'grid-column',
+    label: 'grid-column (çizgiyle)',
+    about: 'Öğenin hangi dikey çizgiden başlayıp hangisinde biteceğini yazın.',
+    def: 'auto',
+    presets: ['auto', '1 / -1', 'full-start / full-end', 'content-start / content-end'],
+    note: 'Çizgiler 1’den numaralanır, -1 son çizgidir. Ad kullanmak için önce grid-template-columns içinde tanımlayın.',
   },
   {
     kind: 'range',
@@ -368,6 +383,17 @@ const gridItem: Control[] = [
     unit: '',
     note: 'span 2: öğe iki satır yüksekliğinde olur.',
     format: (v) => `span ${v}`,
+    hint: (v) => lineOverrides(v, 'grid-row-line'),
+  },
+  {
+    kind: 'text',
+    prop: 'grid-row-line',
+    css: 'grid-row',
+    label: 'grid-row (çizgiyle)',
+    about: 'Öğenin hangi yatay çizgiden başlayıp hangisinde biteceğini yazın.',
+    def: 'auto',
+    presets: ['auto', '1 / 3', '2 / 4'],
+    note: '1 / 3: birinci çizgiden üçüncüye, yani iki satır.',
   },
   {
     kind: 'choice',
@@ -423,6 +449,13 @@ const AREA_ITEMS: Record<number, Values> = {
   3: { 'grid-area': 'footer' },
 }
 
+const LINE_ITEMS: Record<number, Values> = {
+  0: { 'grid-column-line': 'full-start / full-end' },
+  1: { 'grid-column-line': 'content-start / content-end' },
+  2: { 'grid-column-line': 'full-start / full-end' },
+  3: { 'grid-column-line': 'content-start / full-end' },
+}
+
 export const PRESETS: Record<Mode, Preset[]> = {
   flex: [
     { name: 'Ortalama', count: 1, values: { 'justify-content': 'center', 'align-items': 'center' } },
@@ -437,6 +470,7 @@ export const PRESETS: Record<Mode, Preset[]> = {
   grid: [
     { name: 'Sayfa iskeleti', count: 4, items: AREA_ITEMS, values: { 'grid-template-columns': '120px 1fr', 'grid-template-rows': 'auto 1fr auto', 'grid-template-areas': SKELETON, 'row-gap': '12', 'column-gap': '12' } },
     { name: 'Sayfa iskeleti (mobil)', count: 4, items: AREA_ITEMS, values: { 'grid-template-columns': '1fr', 'grid-template-rows': 'auto auto 1fr auto', 'grid-template-areas': SKELETON_NARROW, 'row-gap': '12', 'column-gap': '12' } },
+    { name: 'Adlı çizgiler', count: 4, items: LINE_ITEMS, values: { 'grid-template-columns': '[full-start] 1fr [content-start] 2fr [content-end] 1fr [full-end]', 'row-gap': '12', 'column-gap': '12' } },
     { name: 'Kart ızgarası', count: 8, values: { 'grid-template-columns': 'repeat(auto-fill, minmax(100px, 1fr))', 'row-gap': '12', 'column-gap': '12' } },
     { name: 'İki sütun', count: 6, values: { 'grid-template-columns': '1fr 2fr', 'row-gap': '12', 'column-gap': '12' } },
     { name: 'Ortalanmış hücreler', count: 6, values: { 'grid-template-columns': 'repeat(3, 80px)', 'justify-content': 'center', 'align-content': 'center', 'row-gap': '12', 'column-gap': '12' } },

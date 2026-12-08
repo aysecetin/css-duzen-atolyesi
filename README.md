@@ -17,7 +17,7 @@ Most Flexbox and Grid references are either a wall of property names or a game w
 ## What you can do
 
 - **Flexbox:** `flex-direction`, `flex-wrap`, `justify-content`, `align-items`, `align-content`, `gap` on the container. `order`, `flex-grow`, `flex-shrink`, `flex-basis`, `align-self` on the selected item.
-- **Grid:** `grid-template-columns`, `grid-template-rows`, `grid-template-areas`, `row-gap`, `column-gap`, `justify-items`, `align-items`, `justify-content`, `align-content`, `grid-auto-flow` on the container. `grid-area`, column span, row span, `justify-self`, `align-self` on the selected item.
+- **Grid:** `grid-template-columns`, `grid-template-rows`, `grid-template-areas`, `row-gap`, `column-gap`, `justify-items`, `align-items`, `justify-content`, `align-content`, `grid-auto-flow` on the container. `grid-area`, placement by line number or name, column span, row span, `justify-self`, `align-self` on the selected item.
 - **Read each value.** Under every control a sentence says what the selected value does, for example `space-around`: *each item gets equal space on both sides, so edge gaps are half the gaps between items*.
 - **Get told when a property does nothing.** `align-content` with `flex-wrap: nowrap`, or `justify-content` on a grid whose columns are all `1fr`, have no visible effect. The tool says so and tells you what to change, because that moment confuses almost every beginner.
 - **Copy real CSS.** Only values that differ from the default are written. Equal `row-gap` and `column-gap` collapse into one `gap`. Per-item changes come out as `.item:nth-child(n)` rules.
@@ -35,7 +35,7 @@ The preview applies the generated declarations as inline styles, so the **browse
 - **The code panel and the preview share one source.** Both come from the same `containerDecls` / `itemDecls` functions, so the shown CSS cannot drift from what is drawn. Tests cover the output format.
 - **Defaults are left out.** `align-items: stretch` is the default behaviour, so it is not written. This keeps the snippet short and shows only what you changed.
 - **Validation is `CSS.supports`.** It tells you if a value is valid CSS, not if it makes sense. `grid-template-columns: 1px` is valid and useless.
-- **Not covered yet:** named lines, subgrid, the `flex` shorthand (the tool writes longhands on purpose, they are easier to learn from), and per-item widths and heights. Items get a fixed minimum height so alignment is visible.
+- **Not covered yet:** subgrid, the `flex` shorthand (the tool writes longhands on purpose, they are easier to learn from), and per-item widths and heights. Items get a fixed minimum height so alignment is visible.
 - **Accessibility:** controls are real radio groups, ranges and inputs with labels. The preview boxes are buttons with `aria-pressed`. Tabs follow the tablist pattern with arrow-key switching. I have not yet tested it systematically with a keyboard or a screen reader.
 
 ## Run it locally
@@ -60,7 +60,7 @@ Flexbox ve Grid kaynaklarının çoğu ya uzun bir özellik listesi ya da hedefi
 ### Neler yapabilirsiniz
 
 - **Flexbox:** Kapsayıcıda `flex-direction`, `flex-wrap`, `justify-content`, `align-items`, `align-content`, `gap`. Seçili öğede `order`, `flex-grow`, `flex-shrink`, `flex-basis`, `align-self`.
-- **Grid:** Kapsayıcıda `grid-template-columns`, `grid-template-rows`, `grid-template-areas`, `row-gap`, `column-gap`, `justify-items`, `align-items`, `justify-content`, `align-content`, `grid-auto-flow`. Seçili öğede `grid-area`, sütun ve satır kaplama (span), `justify-self`, `align-self`.
+- **Grid:** Kapsayıcıda `grid-template-columns`, `grid-template-rows`, `grid-template-areas`, `row-gap`, `column-gap`, `justify-items`, `align-items`, `justify-content`, `align-content`, `grid-auto-flow`. Seçili öğede `grid-area`, çizgi numarası ya da adıyla yerleştirme, sütun ve satır kaplama (span), `justify-self`, `align-self`.
 - **Her değerin ne yaptığını okuyun.** Her kontrolün altında seçili değerin açıklaması görünür. Örneğin `space-around`: *her öğenin iki yanına eşit boşluk gelir, kenar boşlukları aralardakinin yarısı kadardır*.
 - **Bir özellik hiçbir şey yapmadığında uyarı alın.** `flex-wrap: nowrap` iken `align-content`, ya da tüm sütunları `1fr` olan bir gridde `justify-content` görünür bir etki yapmaz. Araç bunu söyler ve neyi değiştirmeniz gerektiğini gösterir. Yeni başlayanların neredeyse hepsini şaşırtan an budur.
 - **Gerçek CSS'i kopyalayın.** Yalnızca varsayılandan farklı değerler yazılır. Eşit `row-gap` ve `column-gap` tek `gap` olur. Öğe ayarları `.item:nth-child(n)` kuralları olarak çıkar.
@@ -78,7 +78,7 @@ Her kontrol bir kez, veri olarak [`src/spec.ts`](src/spec.ts) dosyasında tanım
 - **Kod paneli ile önizleme aynı kaynaktan beslenir.** İkisi de aynı `containerDecls` / `itemDecls` fonksiyonlarından çıkar, yani gösterilen CSS çizilenden ayrışamaz. Çıktı biçimi testlerle korunuyor.
 - **Varsayılanlar yazılmaz.** `align-items: stretch` varsayılan davranıştır, bu yüzden koda girmez. Parça kısa kalır ve yalnızca değiştirdiğinizi gösterir.
 - **Doğrulama `CSS.supports` ile yapılır.** Değerin geçerli CSS olup olmadığını söyler, anlamlı olup olmadığını söylemez. `grid-template-columns: 1px` geçerlidir ve işe yaramaz.
-- **Henüz yok:** adlandırılmış çizgiler, subgrid, `flex` kısaltması (araç bilerek ayrı özellikleri yazar, onlardan öğrenmek daha kolay) ve öğe başına genişlik/yükseklik. Hizalama görünsün diye öğelere sabit bir en küçük yükseklik verilir.
+- **Henüz yok:** subgrid, `flex` kısaltması (araç bilerek ayrı özellikleri yazar, onlardan öğrenmek daha kolay) ve öğe başına genişlik/yükseklik. Hizalama görünsün diye öğelere sabit bir en küçük yükseklik verilir.
 - **Erişilebilirlik:** Kontroller etiketli gerçek radyo grupları, kaydırıcılar ve giriş alanlarıdır. Önizleme kutuları `aria-pressed` taşıyan düğmelerdir. Sekmeler tablist düzenini izler ve ok tuşlarıyla geçilir. Klavye ve ekran okuyucu kullanımını henüz sistematik olarak denemedim.
 
 ### Yerelde çalıştırma

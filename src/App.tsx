@@ -167,7 +167,9 @@ function Playground({ mode }: { mode: Mode }) {
           >
             {Array.from({ length: count }, (_, i) => (
               <button
-                key={i}
+                // grid-area ile grid-column birlikteyken React birini kaldırınca diğerinin
+                // yarısı da silinir; ayar değişince öğeyi baştan çizmek bunu önler.
+                key={`${i}-${JSON.stringify(items[i])}`}
                 type="button"
                 className={`item c${i % 6}${i === sel ? ' selected' : ''}`}
                 style={{

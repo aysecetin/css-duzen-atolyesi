@@ -11,9 +11,10 @@ export function declarations(controls: Control[], values: Values): Decl[] {
     const v = values[c.prop] ?? c.initial ?? c.def
     if (v === c.def) continue
     const fmt = c.kind === 'range' ? c.format : undefined
-    out.push([c.prop, fmt ? fmt(v) : v])
+    out.push([c.css ?? c.prop, fmt ? fmt(v) : v])
   }
-  return out
+  // Aynı özelliği iki kontrol yazıyorsa sonraki kazanır.
+  return out.filter(([p], i) => !out.slice(i + 1).some(([q]) => q === p))
 }
 
 /** row-gap ve column-gap aynıysa tek `gap` satırında birleştirir. */

@@ -108,3 +108,14 @@ describe('grid-template-areas', () => {
     expect(areasError('"a" ""')).toContain('2. satır boş')
   })
 })
+
+describe('çizgiyle yerleştirme', () => {
+  it('grid-column olarak yazılır ve span değerini ezer', () => {
+    const d = itemDecls('grid', { 'grid-column': '2', 'grid-column-line': 'content-start / content-end' })
+    expect(d).toEqual([['grid-column', 'content-start / content-end']])
+  })
+
+  it('auto iken span geçerli kalır', () => {
+    expect(itemDecls('grid', { 'grid-row': '2', 'grid-row-line': 'auto' })).toEqual([['grid-row', 'span 2']])
+  })
+})

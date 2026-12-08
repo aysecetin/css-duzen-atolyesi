@@ -94,12 +94,12 @@ function TextField({
     setLastValue(value)
     setDraft(value)
   }
-  const valid = typeof CSS === 'undefined' || CSS.supports(control.prop, draft.trim() || control.def)
+  const valid = typeof CSS === 'undefined' || CSS.supports(control.css ?? control.prop, draft.trim() || control.def)
 
   const change = (next: string) => {
     setDraft(next)
     const v = next.trim() || control.def
-    if (typeof CSS === 'undefined' || CSS.supports(control.prop, v)) {
+    if (typeof CSS === 'undefined' || CSS.supports(control.css ?? control.prop, v)) {
       setLastValue(v) // kendi yazdığımız değer kutudaki metni yeniden biçimlemesin
       onCommit(v)
     }
