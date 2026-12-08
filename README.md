@@ -31,6 +31,39 @@ The workshop has three tabs.
 
 For example, to build a page layout: open Grid, choose *Sayfa iskeleti*, then edit the drawing in `grid-template-areas`.
 
+## Practice tab (Alıştırma)
+
+A path of eight short stages. Each one sets up a starting layout, gives a task, shows only the setting you need and tells you why it worked. Finishing a stage unlocks the next; progress stays in your browser.
+
+<p align="center">
+  <img src="docs/alistirma-harita.png" width="420" alt="The practice path: two stages completed, the third open, the rest locked">
+</p>
+
+**Stage 1, centering a box.** Task: set `justify-content` and `align-items` to `center`. Before (left), the box sits at the left edge and fills the height. After (right), it is in the middle both ways.
+
+<p align="center">
+  <img src="docs/etap1-once.png" width="378" alt="Stage 1 at the start: one tall box at the left edge">
+  <img src="docs/etap1-sonra.png" width="378" alt="Stage 1 solved: the box is centered and the success message is shown">
+</p>
+
+**Stage 2, a menu bar.** Task: `justify-content: space-between`, `align-items: center`, then raise `gap`. Before, four boxes are stuck together on the left. After, the first and last touch the edges and all are vertically centered.
+
+<p align="center">
+  <img src="docs/etap2-once.png" width="378" alt="Stage 2 at the start: four boxes side by side on the left">
+  <img src="docs/etap2-sonra.png" width="378" alt="Stage 2 solved: four boxes spread across the width and centered vertically">
+</p>
+
+| Stage | Task | What you do | What changes on screen |
+|---|---|---|---|
+| 1 | Center a box | `justify-content` and `align-items`: `center` | The box moves to the middle, first across, then down |
+| 2 | Build a menu bar | `space-between`, `center`, raise `gap` | Boxes spread to both ends and line up in the middle |
+| 3 | Wrap to a new row | `flex-wrap: wrap` | Squeezed boxes regain their width and the extra ones drop down |
+| 4 | Change direction | `flex-direction: column` | Boxes stack and are now centered vertically |
+| 5 | Three equal columns | `grid-template-columns: repeat(3, 1fr)` | A narrow and a wide column become three equal ones |
+| 6 | Cards that fit the screen | `auto-fill` with `minmax`, then narrow the preview | The number of columns drops as space shrinks |
+| 7 | Fill the hole | `grid-auto-flow: dense` | Box 4 jumps into the empty cell |
+| 8 | Leave a cell empty | Replace the first `footer` in the last row with `.` | The space under the menu becomes empty |
+
 ## What you can do
 
 - **Flexbox:** `flex-direction`, `flex-wrap`, `justify-content`, `align-items`, `align-content`, `gap` on the container. `order`, `flex-grow`, `flex-shrink`, `flex-basis`, `align-self` on the selected item.
@@ -102,6 +135,39 @@ Atölyede üç sekme var.
 4. **"Kopyala" ile CSS'i alın.** "Sıfırla" sekmeyi başlangıç haline döndürür.
 
 Örneğin sayfa düzeni kurmak için: Grid sekmesini açın, "Sayfa iskeleti"ni seçin, sonra `grid-template-areas` kutusundaki çizimi değiştirin.
+
+### Alıştırma sekmesi
+
+Sekiz kısa etaplık bir yol. Her etap başlangıç düzenini kurar, bir görev verir, yalnızca gereken ayarı gösterir ve neden olduğunu anlatır. Bir etabı bitirince sıradaki açılır; ilerleme tarayıcınızda saklanır.
+
+<p align="center">
+  <img src="docs/alistirma-harita.png" width="420" alt="Alıştırma yolu: iki etap tamamlanmış, üçüncüsü açık, diğerleri kilitli">
+</p>
+
+**Etap 1, kutuyu ortala.** Görev: `justify-content` ve `align-items` ayarlarını `center` yapmak. Önce (solda) kutu sol kenarda ve alanın boyunu dolduruyor. Sonra (sağda) hem yatayda hem dikeyde ortada.
+
+<p align="center">
+  <img src="docs/etap1-once.png" width="378" alt="Etap 1 başlangıcı: sol kenarda uzun tek kutu">
+  <img src="docs/etap1-sonra.png" width="378" alt="Etap 1 çözülmüş: kutu ortada ve başarı mesajı görünüyor">
+</p>
+
+**Etap 2, menü çubuğu kur.** Görev: `justify-content: space-between`, `align-items: center`, sonra `gap` sürgüsünü artırmak. Önce dört kutu solda bitişik. Sonra ilk ve son kutu kenarlara yaslanıyor, hepsi dikeyde ortada.
+
+<p align="center">
+  <img src="docs/etap2-once.png" width="378" alt="Etap 2 başlangıcı: solda yan yana dört kutu">
+  <img src="docs/etap2-sonra.png" width="378" alt="Etap 2 çözülmüş: dört kutu genişliğe yayılmış ve dikeyde ortalanmış">
+</p>
+
+| Etap | Görev | Ne yapılıyor | Görünümde ne değişiyor |
+|---|---|---|---|
+| 1 | Kutuyu ortala | `justify-content` ve `align-items`: `center` | Kutu önce yatayda, sonra dikeyde ortaya gelir |
+| 2 | Menü çubuğu kur | `space-between`, `center`, `gap` artır | Kutular iki uca yayılır ve ortada hizalanır |
+| 3 | Alt satıra geçir | `flex-wrap: wrap` | Sıkışan kutular genişliğine döner, fazlası alta iner |
+| 4 | Yönü değiştir | `flex-direction: column` | Kutular alt alta dizilir ve dikeyde ortalanır |
+| 5 | Üç eşit sütun | `grid-template-columns: repeat(3, 1fr)` | Dar ve geniş iki sütun, üç eşit sütun olur |
+| 6 | Ekrana uyan kartlar | `auto-fill` ve `minmax`, sonra önizlemeyi daralt | Alan daraldıkça sütun sayısı azalır |
+| 7 | Boşluğu doldur | `grid-auto-flow: dense` | 4 numaralı kutu boş hücreye geçer |
+| 8 | Boş hücre bırak | Son satırdaki ilk `footer` yerine `.` | Menünün altı boş kalır |
 
 ### Neler yapabilirsiniz
 
