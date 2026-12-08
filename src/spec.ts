@@ -440,6 +440,7 @@ export interface Preset {
   values: Values
   itemWidth?: number // bütün öğelere verilen genişlik (px)
   items?: Record<number, Values> // öğe başına ayarlar
+  cards?: boolean // öğeler başlık, metin ve düğmeli kart olur; subgrid açılıp kapatılabilir
 }
 
 const AREA_ITEMS: Record<number, Values> = {
@@ -471,6 +472,7 @@ export const PRESETS: Record<Mode, Preset[]> = {
     { name: 'Sayfa iskeleti', count: 4, items: AREA_ITEMS, values: { 'grid-template-columns': '120px 1fr', 'grid-template-rows': 'auto 1fr auto', 'grid-template-areas': SKELETON, 'row-gap': '12', 'column-gap': '12' } },
     { name: 'Sayfa iskeleti (mobil)', count: 4, items: AREA_ITEMS, values: { 'grid-template-columns': '1fr', 'grid-template-rows': 'auto auto 1fr auto', 'grid-template-areas': SKELETON_NARROW, 'row-gap': '12', 'column-gap': '12' } },
     { name: 'Adlı çizgiler', count: 4, items: LINE_ITEMS, values: { 'grid-template-columns': '[full-start] 1fr [content-start] 2fr [content-end] 1fr [full-end]', 'row-gap': '12', 'column-gap': '12' } },
+    { name: 'Kart hizalama (subgrid)', count: 3, cards: true, values: { 'grid-template-columns': 'repeat(3, 1fr)', 'align-content': 'start', 'row-gap': '12', 'column-gap': '12' } },
     { name: 'Kart ızgarası', count: 8, values: { 'grid-template-columns': 'repeat(auto-fill, minmax(100px, 1fr))', 'row-gap': '12', 'column-gap': '12' } },
     { name: 'İki sütun', count: 6, values: { 'grid-template-columns': '1fr 2fr', 'row-gap': '12', 'column-gap': '12' } },
     { name: 'Ortalanmış hücreler', count: 6, values: { 'grid-template-columns': 'repeat(3, 80px)', 'justify-content': 'center', 'align-content': 'center', 'row-gap': '12', 'column-gap': '12' } },

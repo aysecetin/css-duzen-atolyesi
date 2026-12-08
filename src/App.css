@@ -57,6 +57,14 @@ textarea.text { resize: vertical; line-height: 1.5; margin-bottom: 0; }
 .c0 { background: var(--c0); } .c1 { background: var(--c1); } .c2 { background: var(--c2); }
 .c3 { background: var(--c3); } .c4 { background: var(--c4); } .c5 { background: var(--c5); }
 
+.subgrid-row { display: flex; align-items: center; gap: .5rem; margin-bottom: .5rem; font-size: .85rem; cursor: pointer; }
+.subgrid-row input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--accent); }
+.subgrid-row span { color: var(--muted); }
+.card { cursor: default; font-weight: 400; font-size: .9rem; overflow-wrap: anywhere; }
+.card p { margin: 0; }
+.card-action { justify-self: start; border: 1px solid var(--fg); border-radius: 6px; padding: .1rem .6rem; font-size: .8rem; }
+@media (max-width: 600px) { .card { padding: .5rem .35rem; font-size: .75rem; } .card-action { padding: .1rem .35rem; } }
+
 .code-head { display: flex; align-items: center; justify-content: space-between; }
 .code { margin: 0; background: var(--code-bg); color: var(--code-fg); padding: 1rem; border-radius: 10px; overflow: auto; font-size: .85rem; min-height: 4rem; max-height: 22rem; }
 .item-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 1.5rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 1rem; }

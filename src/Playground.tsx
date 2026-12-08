@@ -19,6 +19,7 @@ export function Playground({ mode }: { mode: Mode }) {
   const [items, setItems] = useState<Record<number, Values>>({})
   const [itemWidth, setItemWidth] = useState<number>()
   const [width, setWidth] = useState(100) // önizleme genişliği (%)
+  const [subgrid, setSubgrid] = useState<boolean>() // tanımlıysa kartlı düzen açık
 
   const sel = Math.min(selected, count - 1)
   const itemValues = { ...initialValues(spec.item), ...items[sel] }
@@ -31,6 +32,7 @@ export function Playground({ mode }: { mode: Mode }) {
     setCount(layout.count)
     setItems(layout.items ?? {})
     setItemWidth(layout.itemWidth)
+    setSubgrid(layout.cards ? false : undefined)
     setSelected(0)
     setWidth(100)
   }
@@ -86,7 +88,15 @@ export function Playground({ mode }: { mode: Mode }) {
               <input type="range" min={30} max={100} step={5} value={width} onChange={(e) => setWidth(Number(e.target.value))} />
               <output>%{width}</output>
             </label>
+            {subgrid !== undefined && (
+              <label className="subgrid-row">
+                <input type="checkbox" checked={subgrid} onChange={(e) => setSubgrid(e.target.checked)} />
+                <code>subgrid</code>
+                <span>Başlık, metin ve düğme kartlar arasında hizalansın.</span>
+              </label>
+            )}
             <Preview
+              subgrid={subgrid}
               mode={mode}
               values={values}
               items={items}
@@ -98,15 +108,19 @@ export function Playground({ mode }: { mode: Mode }) {
             />
           </div>
 
-          <CssPanel css={toCss(mode, values, items, itemWidth)} />
+          <CssPanel css={toCss(mode, values, items, itemWidth, subgrid)} />
 
-          <h2>Seçili öğe: {sel + 1}</h2>
-          <p className="about">Önizlemede başka bir kutuya tıklayarak öğeyi değiştirin.</p>
-          <div className="item-controls">
-            {spec.item.map((c) => (
-              <ControlView key={`${sel}-${c.prop}`} control={c} values={itemValues} scope={`${mode}-i${sel}`} onChange={setItem} />
-            ))}
-          </div>
+          {subgrid === undefined && (
+            <>
+              <h2>Seçili öğe: {sel + 1}</h2>
+              <p className="about">Önizlemede başka bir kutuya tıklayarak öğeyi değiştirin.</p>
+              <div className="item-controls">
+                {spec.item.map((c) => (
+                  <ControlView key={`${sel}-${c.prop}`} control={c} values={itemValues} scope={`${mode}-i${sel}`} onChange={setItem} />
+                ))}
+              </div>
+            </>
+          )}
         </div>
       </div>
     </div>

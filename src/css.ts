@@ -35,6 +35,14 @@ export function itemDecls(mode: Mode, values: Values | undefined): Decl[] {
   return declarations(SPEC[mode].item, { ...initialValues(SPEC[mode].item), ...values })
 }
 
+/** Kartın kendi ayarları. subgrid açıkken başlık, metin ve düğme ana ızgaranın üç satırına oturur. */
+export function cardDecls(subgrid: boolean): Decl[] {
+  const rows: Decl[] = subgrid
+    ? [['grid-row', 'span 3'], ['grid-template-rows', 'subgrid']]
+    : [['align-content', 'start']]
+  return [['display', 'grid'], ...rows, ['row-gap', '8px']]
+}
+
 /** grid-template-areas çizimi, şekli görünsün diye satır satır yazılır. */
 function format(prop: string, value: string): string {
   const rows = prop === 'grid-template-areas' ? areaRows(value) : null
@@ -47,9 +55,16 @@ function block(selector: string, decls: Decl[]): string {
 }
 
 /** Ekranda gösterilen, kopyalanabilir CSS. */
-export function toCss(mode: Mode, values: Values, items: Record<number, Values>, itemWidth?: number): string {
+export function toCss(
+  mode: Mode,
+  values: Values,
+  items: Record<number, Values>,
+  itemWidth?: number,
+  subgrid?: boolean, // yalnızca kartlı düzende verilir
+): string {
   const parts = [block('.container', containerDecls(mode, values))]
   if (itemWidth) parts.push(block('.item', [['width', `${itemWidth}px`]]))
+  if (subgrid !== undefined) parts.push(block('.item', cardDecls(subgrid)))
   const indexes = Object.keys(items)
     .map(Number)
     .sort((a, b) => a - b)

@@ -4,7 +4,7 @@
 ![React 19](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-28-brightgreen)
+![Tests](https://img.shields.io/badge/tests-31-brightgreen)
 
 **An interactive playground for Flexbox and Grid, in Turkish.** Change a property, watch the boxes move, copy the CSS. Click a box to tweak one item on its own.
 
@@ -68,13 +68,14 @@ A path of eight short stages. Each one sets up a starting layout, gives a task, 
 
 - **Flexbox:** `flex-direction`, `flex-wrap`, `justify-content`, `align-items`, `align-content`, `gap` on the container. `order`, `flex-grow`, `flex-shrink`, `flex-basis`, `align-self` on the selected item.
 - **Grid:** `grid-template-columns`, `grid-template-rows`, `grid-template-areas`, `row-gap`, `column-gap`, `justify-items`, `align-items`, `justify-content`, `align-content`, `grid-auto-flow` on the container. `grid-area`, placement by line number or name, column span, row span, `justify-self`, `align-self` on the selected item.
+- **See `subgrid` work:** choose the *Kart hizalama (subgrid)* preset and tick `subgrid`. The title, text and button rows of the cards line up, and the CSS shows the two lines that do it.
 - **Follow eight staged exercises** in the practice tab, with instant feedback.
 - **Narrow the preview** with a slider to see how a layout adapts.
 - **Pick a color theme** (three, each with light and dark); the choice stays in your browser.
 - **Read each value.** Under every control a sentence says what the selected value does, for example `space-around`: *each item gets equal space on both sides, so edge gaps are half the gaps between items*.
 - **Get told when a property does nothing.** `align-content` with `flex-wrap: nowrap`, or `justify-content` on a grid whose columns are all `1fr`, have no visible effect. The tool says so and tells you what to change, because that moment confuses almost every beginner.
 - **Copy real CSS.** Only values that differ from the default are written. Equal `row-gap` and `column-gap` collapse into one `gap`. Per-item changes come out as `.item:nth-child(n)` rules.
-- **Start from a preset** (centering, a nav bar, wrapping rows, a card grid, a two-column layout, a page skeleton for wide and narrow screens, named grid lines) and change it from there.
+- **Start from a preset** (centering, a nav bar, wrapping rows, a card grid, a two-column layout, a page skeleton for wide and narrow screens, named grid lines, card alignment with subgrid) and change it from there.
 - **Type your own track lists and layouts** such as `repeat(auto-fill, minmax(100px, 1fr))`, or draw a page with `grid-template-areas`. Invalid values are rejected and the last valid one stays. For a broken area drawing the tool also says why: a non-rectangular area, uneven rows or a missing quote.
 
 ## Color themes
@@ -97,7 +98,8 @@ The preview applies the generated declarations as inline styles, so the **browse
 - **The code panel and the preview share one source.** Both come from the same `containerDecls` / `itemDecls` functions, so the shown CSS cannot drift from what is drawn. Tests cover the output format.
 - **Defaults are left out.** `align-items: stretch` is the default behaviour, so it is not written. This keeps the snippet short and shows only what you changed.
 - **Validation is `CSS.supports`.** It tells you if a value is valid CSS, not if it makes sense. `grid-template-columns: 1px` is valid and useless.
-- **Not covered yet:** subgrid, the `flex` shorthand (the tool writes longhands on purpose, they are easier to learn from), and per-item widths and heights. Items get a fixed minimum height so alignment is visible.
+- **Subgrid is only partly covered:** rows only, in the card preset; there is no column subgrid. Per-item controls are hidden in that preset.
+- **Not covered yet:** the `flex` shorthand (the tool writes longhands on purpose, they are easier to learn from), and per-item widths and heights. Items get a fixed minimum height so alignment is visible.
 - **Accessibility:** controls are real radio groups, ranges and inputs with labels. The preview boxes are buttons with `aria-pressed`. Tabs follow the tablist pattern with arrow-key switching. I have not yet tested it systematically with a keyboard or a screen reader.
 
 ## Run it locally
@@ -105,7 +107,7 @@ The preview applies the generated declarations as inline styles, so the **browse
 ```bash
 npm install
 npm run dev      # development server
-npm test         # CSS generation, area validation and exercise tests (28)
+npm test         # CSS generation, area validation and exercise tests (31)
 npm run build    # type-check and production build
 ```
 
@@ -173,13 +175,14 @@ Sekiz kısa etaplık bir yol. Her etap başlangıç düzenini kurar, bir görev 
 
 - **Flexbox:** Kapsayıcıda `flex-direction`, `flex-wrap`, `justify-content`, `align-items`, `align-content`, `gap`. Seçili öğede `order`, `flex-grow`, `flex-shrink`, `flex-basis`, `align-self`.
 - **Grid:** Kapsayıcıda `grid-template-columns`, `grid-template-rows`, `grid-template-areas`, `row-gap`, `column-gap`, `justify-items`, `align-items`, `justify-content`, `align-content`, `grid-auto-flow`. Seçili öğede `grid-area`, çizgi numarası ya da adıyla yerleştirme, sütun ve satır kaplama (span), `justify-self`, `align-self`.
+- **`subgrid`i görün:** "Kart hizalama (subgrid)" hazır düzenini seçip `subgrid` kutusunu işaretleyin. Kartların başlık, metin ve düğme satırları hizalanır, CSS de bunu yapan iki satırı gösterir.
 - **Alıştırmaları yapın:** alıştırma sekmesinde sekiz etap, anında geri bildirimle.
 - **Önizlemeyi daraltın:** bir sürgüyle düzenin nasıl uyum sağladığını görün.
 - **Renk teması seçin:** üç tema, her biri açık ve koyu. Seçim tarayıcınızda saklanır.
 - **Her değerin ne yaptığını okuyun.** Her kontrolün altında seçili değerin açıklaması görünür. Örneğin `space-around`: *her öğenin iki yanına eşit boşluk gelir, kenar boşlukları aralardakinin yarısı kadardır*.
 - **Bir özellik hiçbir şey yapmadığında uyarı alın.** `flex-wrap: nowrap` iken `align-content`, ya da tüm sütunları `1fr` olan bir gridde `justify-content` görünür bir etki yapmaz. Araç bunu söyler ve neyi değiştirmeniz gerektiğini gösterir. Yeni başlayanların neredeyse hepsini şaşırtan an budur.
 - **Gerçek CSS'i kopyalayın.** Yalnızca varsayılandan farklı değerler yazılır. Eşit `row-gap` ve `column-gap` tek `gap` olur. Öğe ayarları `.item:nth-child(n)` kuralları olarak çıkar.
-- **Hazır bir düzenden başlayın:** ortalama, menü çubuğu, satır sonunda alta geçen satırlar, kart ızgarası, iki sütun, geniş ve dar ekran için sayfa iskeleti, adlandırılmış çizgiler. Sonra istediğiniz gibi değiştirin.
+- **Hazır bir düzenden başlayın:** ortalama, menü çubuğu, satır sonunda alta geçen satırlar, kart ızgarası, iki sütun, geniş ve dar ekran için sayfa iskeleti, adlandırılmış çizgiler, subgrid ile kart hizalama. Sonra istediğiniz gibi değiştirin.
 - **Kendi sütun listenizi ve düzeninizi yazın**, örneğin `repeat(auto-fill, minmax(100px, 1fr))` ya da `grid-template-areas` ile bir sayfa çizimi. Geçersiz değerler reddedilir, son geçerli değer kalır. Bozuk bir alan çiziminde araç nedenini de söyler: dikdörtgen olmayan alan, eşit olmayan satırlar ya da unutulan tırnak.
 
 ### Renk temaları
@@ -202,7 +205,8 @@ Her kontrol bir kez, veri olarak [`src/spec.ts`](src/spec.ts) dosyasında tanım
 - **Kod paneli ile önizleme aynı kaynaktan beslenir.** İkisi de aynı `containerDecls` / `itemDecls` fonksiyonlarından çıkar, yani gösterilen CSS çizilenden ayrışamaz. Çıktı biçimi testlerle korunuyor.
 - **Varsayılanlar yazılmaz.** `align-items: stretch` varsayılan davranıştır, bu yüzden koda girmez. Parça kısa kalır ve yalnızca değiştirdiğinizi gösterir.
 - **Doğrulama `CSS.supports` ile yapılır.** Değerin geçerli CSS olup olmadığını söyler, anlamlı olup olmadığını söylemez. `grid-template-columns: 1px` geçerlidir ve işe yaramaz.
-- **Henüz yok:** subgrid, `flex` kısaltması (araç bilerek ayrı özellikleri yazar, onlardan öğrenmek daha kolay) ve öğe başına genişlik/yükseklik. Hizalama görünsün diye öğelere sabit bir en küçük yükseklik verilir.
+- **Subgrid kısmen var:** yalnızca satır yönünde, kart düzeninde; sütun subgrid yok. O düzende öğe ayarları gizlenir.
+- **Henüz yok:** `flex` kısaltması (araç bilerek ayrı özellikleri yazar, onlardan öğrenmek daha kolay) ve öğe başına genişlik/yükseklik. Hizalama görünsün diye öğelere sabit bir en küçük yükseklik verilir.
 - **Erişilebilirlik:** Kontroller etiketli gerçek radyo grupları, kaydırıcılar ve giriş alanlarıdır. Önizleme kutuları `aria-pressed` taşıyan düğmelerdir. Sekmeler tablist düzenini izler ve ok tuşlarıyla geçilir. Klavye ve ekran okuyucu kullanımını henüz sistematik olarak denemedim.
 
 ### Yerelde çalıştırma
@@ -210,7 +214,7 @@ Her kontrol bir kez, veri olarak [`src/spec.ts`](src/spec.ts) dosyasında tanım
 ```bash
 npm install
 npm run dev      # geliştirme sunucusu
-npm test         # CSS üretimi, alan doğrulama ve alıştırma testleri (28)
+npm test         # CSS üretimi, alan doğrulama ve alıştırma testleri (31)
 npm run build    # tip denetimi ve üretim derlemesi
 ```
 

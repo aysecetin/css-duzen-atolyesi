@@ -119,3 +119,21 @@ describe('çizgiyle yerleştirme', () => {
     expect(itemDecls('grid', { 'grid-row': '2', 'grid-row-line': 'auto' })).toEqual([['grid-row', 'span 2']])
   })
 })
+
+describe('kart hizalama (subgrid)', () => {
+  it('kapalıyken subgrid satırları yazılmaz', () => {
+    const css = toCss('grid', grid(), {}, undefined, false)
+    expect(css).toContain('.item {\n  display: grid;\n  align-content: start;\n  row-gap: 8px;\n}')
+    expect(css).not.toContain('subgrid')
+  })
+
+  it('açıkken kart üç satır kaplar ve satırları devralır', () => {
+    expect(toCss('grid', grid(), {}, undefined, true)).toContain(
+      '.item {\n  display: grid;\n  grid-row: span 3;\n  grid-template-rows: subgrid;\n  row-gap: 8px;\n}',
+    )
+  })
+
+  it('kartlı olmayan düzende kart kuralı yazılmaz', () => {
+    expect(toCss('grid', grid(), {})).not.toContain('.item {')
+  })
+})
