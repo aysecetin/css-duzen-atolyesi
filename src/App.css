@@ -75,5 +75,21 @@ textarea.text { resize: vertical; line-height: 1.5; margin-bottom: 0; }
 .code-head { display: flex; align-items: center; justify-content: space-between; }
 .code { margin: 0; background: #1b1913; color: #f2eee6; padding: 1rem; border-radius: 10px; overflow: auto; font-size: .85rem; min-height: 4rem; max-height: 22rem; }
 .item-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 1.5rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 1rem; }
+/* Ayarlar aşağıdayken de değişiklik görülsün diye önizleme ekranda kalır.
+   Kısa ekranlarda önizleme her yeri kaplayacağı için sabitlenmez. */
+@media (min-height: 600px) {
+  .stage { align-self: stretch; }
+  .preview { position: sticky; top: 8px; z-index: 1; }
+  /* Klavyeyle odaklanan alan önizlemenin altında kalmasın. */
+  .stage :is(.code, .item-controls input) { scroll-margin-top: 340px; }
+}
+@media (min-height: 600px) and (max-width: 900px) {
+  /* Tek sütunda önizleme kapsayıcı ayarları boyunca da kalsın diye .stage kutusu kaldırılır. */
+  .layout { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .stage { display: contents; }
+  .stage > * { order: -1; }
+  .controls { margin-top: 1.5rem; }
+  .controls :is(input, textarea, button) { scroll-margin-top: 340px; }
+}
 footer { color: var(--muted); font-size: .85rem; margin-top: 2rem; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
