@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EXERCISES } from './exercises'
+import { EXERCISES, isDone } from './exercises'
 import { SPEC, initialValues } from './spec'
 import type { Mode, Values } from './spec'
 
@@ -20,8 +20,11 @@ describe('alıştırmalar', () => {
       it(`${ex.id}: başta çözülmemiş, çözümle tamamlanır`, () => {
         const start = { ...initialValues(SPEC[mode].container), ...ex.start.values }
         const [change, width = 100] = solutions[ex.id]
-        expect(ex.done(start, 100)).toBe(false)
-        expect(ex.done({ ...start, ...change }, width)).toBe(true)
+        expect(isDone(ex, start, 100)).toBe(false)
+        expect(isDone(ex, { ...start, ...change }, width)).toBe(true)
+        // Her adımın gösterecek bir ayarı olmalı.
+        const known = ['width', ...SPEC[mode].container.map((c) => c.prop)]
+        for (const step of ex.steps) expect(known).toContain(step.prop)
       })
     }
   }

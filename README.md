@@ -18,15 +18,18 @@ Most Flexbox and Grid references are either a wall of property names or a game w
 
 Nothing to install: open the [live demo](https://aysecetin.github.io/css-duzen-atolyesi/). The interface is in Turkish, so button names are given as they appear on screen.
 
-1. **Pick a tab:** Flexbox or Grid.
+Pick a tab (Flexbox or Grid), then one of two views:
 
-   New to CSS layout? Start with the *Alıştırmalar* row: each exercise sets up the starting layout, says what to change and what you will see, and tells you when you got it.
-2. **Start from a preset** in the *Hazır düzenler* row, or change the container controls yourself.
-3. **Change one property at a time** and watch the preview. The sentence under the control says what the value does.
-4. **Click a box** to edit that item alone. Its controls are under *Seçili öğe*, below the CSS. *Öğe sayısı* adds or removes boxes.
-5. **Copy the CSS** with *Kopyala*. *Sıfırla* returns the tab to its starting state.
+**Adım adım öğren** (step by step, the default). Short exercises, four per tab. Each shows only the setting you need, right under the step, and ticks it off when done.
 
-For example, to build a page layout: open Grid, choose *Sayfa iskeleti*, then edit the drawing in `grid-template-areas`.
+**Serbest dene** (free play). All settings and presets:
+
+1. **Start from a preset** in the *Hazır düzenler* row, or change the container controls yourself.
+2. **Change one property at a time** and watch the preview. The sentence under the control says what the value does.
+3. **Click a box** to edit that item alone. Its controls are under *Seçili öğe*, below the CSS. *Öğe sayısı* adds or removes boxes.
+4. **Copy the CSS** with *Kopyala*. *Sıfırla* returns the tab to its starting state.
+
+For example, to build a page layout: open Grid, switch to *Serbest dene*, choose *Sayfa iskeleti*, then edit the drawing in `grid-template-areas`.
 
 ## What you can do
 
@@ -77,15 +80,18 @@ Flexbox ve Grid kaynaklarının çoğu ya uzun bir özellik listesi ya da hedefi
 
 Kurulum gerekmez, [canlı demoyu](https://aysecetin.github.io/css-duzen-atolyesi/) açın.
 
-1. **Bir sekme seçin:** Flexbox ya da Grid.
+Bir sekme (Flexbox ya da Grid), sonra iki görünümden birini seçin:
 
-   CSS düzenine yeniyseniz "Alıştırmalar" satırından başlayın: her alıştırma başlangıç düzenini kurar, neyi değiştireceğinizi ve ne göreceğinizi söyler, olduğunda haber verir.
-2. **"Hazır düzenler" satırından bir örnekle başlayın** ya da kapsayıcı ayarlarını kendiniz değiştirin.
-3. **Her seferinde tek bir özelliği değiştirin** ve önizlemeyi izleyin. Kontrolün altındaki cümle o değerin ne yaptığını söyler.
-4. **Bir kutuya tıklayarak** yalnızca o öğeyi ayarlayın. Ayarları CSS'in altındaki "Seçili öğe" bölümündedir. "Öğe sayısı" ile kutu ekleyip çıkarabilirsiniz.
-5. **"Kopyala" ile CSS'i alın.** "Sıfırla" sekmeyi başlangıç haline döndürür.
+**Adım adım öğren** (açılışta bu gelir). Her sekmede dört kısa alıştırma. Yalnızca gereken ayar, adımın hemen altında görünür; yapınca işaretlenir.
 
-Örneğin sayfa düzeni kurmak için: Grid sekmesini açın, "Sayfa iskeleti"ni seçin, sonra `grid-template-areas` kutusundaki çizimi değiştirin.
+**Serbest dene.** Bütün ayarlar ve hazır düzenler:
+
+1. **"Hazır düzenler" satırından bir örnekle başlayın** ya da kapsayıcı ayarlarını kendiniz değiştirin.
+2. **Her seferinde tek bir özelliği değiştirin** ve önizlemeyi izleyin. Kontrolün altındaki cümle o değerin ne yaptığını söyler.
+3. **Bir kutuya tıklayarak** yalnızca o öğeyi ayarlayın. Ayarları CSS'in altındaki "Seçili öğe" bölümündedir. "Öğe sayısı" ile kutu ekleyip çıkarabilirsiniz.
+4. **"Kopyala" ile CSS'i alın.** "Sıfırla" sekmeyi başlangıç haline döndürür.
+
+Örneğin sayfa düzeni kurmak için: Grid sekmesini açın, "Serbest dene"ye geçin, "Sayfa iskeleti"ni seçin, sonra `grid-template-areas` kutusundaki çizimi değiştirin.
 
 ### Neler yapabilirsiniz
 
