@@ -77,6 +77,10 @@ function Playground({ mode }: { mode: Mode }) {
 
   const sel = Math.min(selected, count - 1)
   const itemValues = { ...initialValues(spec.item), ...items[sel] }
+  const areaOf = (i: number) => {
+    const area = mode === 'grid' ? items[i]?.['grid-area'] : undefined
+    return area === 'auto' ? undefined : area
+  }
   const css = toCss(mode, values, items, itemWidth)
 
   const setItem = (prop: string, value: string) =>
@@ -114,7 +118,7 @@ function Playground({ mode }: { mode: Mode }) {
             onClick={() => {
               setValues({ ...initialValues(spec.container), ...p.values })
               setCount(p.count)
-              setItems({})
+              setItems(p.items ?? {})
               setSelected(0)
               setItemWidth(p.itemWidth)
             }}
@@ -172,10 +176,10 @@ function Playground({ mode }: { mode: Mode }) {
                   ...(toStyle(itemDecls(mode, items[i])) as React.CSSProperties),
                 }}
                 aria-pressed={i === sel}
-                aria-label={`Öğe ${i + 1}`}
+                aria-label={`Öğe ${i + 1}${areaOf(i) ? `, ${areaOf(i)}` : ''}`}
                 onClick={() => setSelected(i)}
               >
-                {i + 1}
+                {areaOf(i) ?? i + 1}
               </button>
             ))}
           </div>

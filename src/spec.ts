@@ -1,5 +1,7 @@
 // Atölyedeki tüm kontrollerin tanımı. Arayüz ve CSS üretimi bu veriden beslenir.
 
+import { areasError } from './areas'
+
 export type Mode = 'flex' | 'grid'
 export type Values = Record<string, string>
 
@@ -27,7 +29,13 @@ export type Control =
       note: string
       format?: (v: string) => string
     })
-  | (Base & { kind: 'text'; presets: string[]; note: string })
+  | (Base & {
+      kind: 'text'
+      presets: (string | { label: string; value: string })[]
+      note: string
+      multiline?: boolean
+      explain?: (draft: string) => string | null // geçersiz değerin nedeni
+    })
 
 const o = (value: string, note: string): Option => ({ value, note })
 
@@ -189,6 +197,10 @@ const flexItem: Control[] = [
 
 const fillsSpace = (cols: string) => /fr|auto-fill|auto-fit|minmax|%/.test(cols)
 
+const SKELETON = '"header header"\n"nav main"\n"footer footer"'
+const SKELETON_GAP = '"header header"\n"nav main"\n". footer"'
+const SKELETON_NARROW = '"header"\n"nav"\n"main"\n"footer"'
+
 const gridContainer: Control[] = [
   {
     kind: 'text',
@@ -197,7 +209,7 @@ const gridContainer: Control[] = [
     about: 'Sütunların sayısını ve genişliklerini tanımlar.',
     def: 'none',
     initial: 'repeat(3, 1fr)',
-    presets: ['repeat(3, 1fr)', '1fr 2fr', '100px 1fr 100px', 'repeat(3, 80px)', 'repeat(auto-fill, minmax(100px, 1fr))'],
+    presets: ['repeat(3, 1fr)', '1fr 2fr', '100px 1fr 100px', 'repeat(3, 80px)', 'repeat(auto-fill, minmax(100px, 1fr))', '120px 1fr'],
     note: '1fr, kalan alanın bir payı demektir. repeat(3, 1fr) üç eşit sütun yapar.',
   },
   {
@@ -206,8 +218,24 @@ const gridContainer: Control[] = [
     label: 'grid-template-rows',
     about: 'Satırların yüksekliğini tanımlar. Boş bırakırsanız satırlar içeriğe göre otomatik oluşur.',
     def: 'none',
-    presets: ['none', 'repeat(2, 80px)', '80px 1fr', 'repeat(3, 60px)'],
+    presets: ['none', 'repeat(2, 80px)', '80px 1fr', 'repeat(3, 60px)', 'auto 1fr auto'],
     note: 'none: satır yüksekliği içeriğe göre belirlenir (otomatik satırlar).',
+  },
+  {
+    kind: 'text',
+    prop: 'grid-template-areas',
+    label: 'grid-template-areas',
+    about: 'Düzeni adlarla çizer: her tırnaklı satır bir satır, her ad bir hücredir.',
+    def: 'none',
+    multiline: true,
+    explain: areasError,
+    presets: [
+      'none',
+      { label: 'Sayfa iskeleti', value: SKELETON },
+      { label: 'Boş hücreli', value: SKELETON_GAP },
+      { label: 'Tek sütun', value: SKELETON_NARROW },
+    ],
+    note: 'Öğeyi bir alana koymak için kutuya tıklayıp grid-area adını verin. Nokta (.) boş hücre demektir.',
   },
   {
     kind: 'range',
@@ -309,6 +337,15 @@ const gridContainer: Control[] = [
 
 const gridItem: Control[] = [
   {
+    kind: 'text',
+    prop: 'grid-area',
+    label: 'grid-area',
+    about: 'Öğeyi grid-template-areas çizimindeki bir alana yerleştirir.',
+    def: 'auto',
+    presets: ['auto', 'header', 'nav', 'main', 'footer'],
+    note: 'Çizimde olmayan bir ad verirseniz öğe ızgaranın dışında yeni bir satıra ya da sütuna düşer.',
+  },
+  {
     kind: 'range',
     prop: 'grid-column',
     label: 'sütun genişliği (span)',
@@ -376,6 +413,14 @@ export interface Preset {
   count: number
   values: Values
   itemWidth?: number // bütün öğelere verilen genişlik (px)
+  items?: Record<number, Values> // öğe başına ayarlar
+}
+
+const AREA_ITEMS: Record<number, Values> = {
+  0: { 'grid-area': 'header' },
+  1: { 'grid-area': 'nav' },
+  2: { 'grid-area': 'main' },
+  3: { 'grid-area': 'footer' },
 }
 
 export const PRESETS: Record<Mode, Preset[]> = {
@@ -390,6 +435,8 @@ export const PRESETS: Record<Mode, Preset[]> = {
     { name: 'Satır sonunda alta geç', count: 10, itemWidth: 120, values: { 'flex-wrap': 'wrap', gap: '12' } },
   ],
   grid: [
+    { name: 'Sayfa iskeleti', count: 4, items: AREA_ITEMS, values: { 'grid-template-columns': '120px 1fr', 'grid-template-rows': 'auto 1fr auto', 'grid-template-areas': SKELETON, 'row-gap': '12', 'column-gap': '12' } },
+    { name: 'Sayfa iskeleti (mobil)', count: 4, items: AREA_ITEMS, values: { 'grid-template-columns': '1fr', 'grid-template-rows': 'auto auto 1fr auto', 'grid-template-areas': SKELETON_NARROW, 'row-gap': '12', 'column-gap': '12' } },
     { name: 'Kart ızgarası', count: 8, values: { 'grid-template-columns': 'repeat(auto-fill, minmax(100px, 1fr))', 'row-gap': '12', 'column-gap': '12' } },
     { name: 'İki sütun', count: 6, values: { 'grid-template-columns': '1fr 2fr', 'row-gap': '12', 'column-gap': '12' } },
     { name: 'Ortalanmış hücreler', count: 6, values: { 'grid-template-columns': 'repeat(3, 80px)', 'justify-content': 'center', 'align-content': 'center', 'row-gap': '12', 'column-gap': '12' } },

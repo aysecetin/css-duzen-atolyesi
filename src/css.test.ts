@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { containerDecls, itemDecls, kebabToCamel, toCss, toStyle } from './css'
-import { SPEC, initialValues } from './spec'
+import { areasError } from './areas'
+import { PRESETS, SPEC, initialValues } from './spec'
 
 const flex = () => initialValues(SPEC.flex.container)
 const grid = () => initialValues(SPEC.grid.container)
@@ -79,5 +80,31 @@ describe('css üretimi', () => {
   it('kebab-case özellik adı camelCase olur', () => {
     expect(kebabToCamel('grid-template-columns')).toBe('gridTemplateColumns')
     expect(toStyle([['flex-grow', '2']])).toEqual({ flexGrow: '2' })
+  })
+})
+
+describe('grid-template-areas', () => {
+  it('çizim satır satır yazılır', () => {
+    const v = { ...grid(), 'grid-template-areas': '"header header" "nav main"' }
+    expect(toCss('grid', v, {})).toContain('  grid-template-areas:\n    "header header"\n    "nav main";')
+  })
+
+  it('öğenin alan adı yazılır, auto yazılmaz', () => {
+    expect(itemDecls('grid', { 'grid-area': 'header' })).toEqual([['grid-area', 'header']])
+    expect(itemDecls('grid', { 'grid-area': 'auto' })).toEqual([])
+  })
+
+  it('geçerli çizimlerde hata yok', () => {
+    expect(areasError('none')).toBeNull()
+    expect(areasError('"a a"\n". b"')).toBeNull()
+    for (const p of PRESETS.grid) expect(areasError(p.values['grid-template-areas'] ?? '')).toBeNull()
+  })
+
+  it('geçersiz çizimin nedenini söyler', () => {
+    expect(areasError('header main')).toContain('tırnağı')
+    expect(areasError('"a a" "b"')).toContain('2. satırda 1')
+    expect(areasError('"a a" "a b"')).toContain('"a" alanı dikdörtgen değil')
+    expect(areasError('"a b a"')).toContain('dikdörtgen değil')
+    expect(areasError('"a" ""')).toContain('2. satır boş')
   })
 })

@@ -60,6 +60,7 @@ code { font-family: ui-monospace, monospace; }
 .range-row input { flex: 1; accent-color: var(--accent); }
 .range-row output { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
 .text { width: 100%; font: .85rem ui-monospace, monospace; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: .4rem .6rem; }
+textarea.text { resize: vertical; line-height: 1.5; margin-bottom: 0; }
 .text[aria-invalid='true'] { border-color: var(--err); }
 
 .stage { min-width: 0; }

@@ -94,35 +94,48 @@ function TextField({
     setLastValue(value)
     setDraft(value)
   }
-  const valid = typeof CSS === 'undefined' || CSS.supports(control.prop, draft.trim() || 'none')
+  const valid = typeof CSS === 'undefined' || CSS.supports(control.prop, draft.trim() || control.def)
 
   const change = (next: string) => {
     setDraft(next)
-    const v = next.trim() || 'none'
-    if (typeof CSS === 'undefined' || CSS.supports(control.prop, v)) onCommit(v)
+    const v = next.trim() || control.def
+    if (typeof CSS === 'undefined' || CSS.supports(control.prop, v)) {
+      setLastValue(v) // kendi yazdığımız değer kutudaki metni yeniden biçimlemesin
+      onCommit(v)
+    }
+  }
+
+  const field = {
+    id,
+    className: 'text',
+    value: draft,
+    'aria-label': control.label,
+    'aria-invalid': !valid,
+    'aria-describedby': `${id}-err`,
+    spellCheck: false,
   }
 
   return (
     <>
-      <input
-        id={id}
-        className="text"
-        value={draft}
-        aria-label={control.label}
-        aria-invalid={!valid}
-        aria-describedby={`${id}-err`}
-        spellCheck={false}
-        onChange={(e) => change(e.target.value)}
-      />
+      {control.multiline ? (
+        <textarea {...field} rows={5} onChange={(e) => change(e.target.value)} />
+      ) : (
+        <input {...field} onChange={(e) => change(e.target.value)} />
+      )}
       <p id={`${id}-err`} className="error" role="alert">
-        {valid ? '' : 'Bu değer geçerli bir CSS değeri değil. Önceki geçerli değer kullanılıyor.'}
+        {valid
+          ? ''
+          : `${control.explain?.(draft) ?? 'Bu değer geçerli bir CSS değeri değil.'} Önceki geçerli değer kullanılıyor.`}
       </p>
       <div className="chips">
-        {control.presets.map((p) => (
-          <button key={p} type="button" className="preset" onClick={() => change(p)}>
-            {p}
-          </button>
-        ))}
+        {control.presets.map((p) => {
+          const { label, value: next } = typeof p === 'string' ? { label: p, value: p } : p
+          return (
+            <button key={label} type="button" className="preset" onClick={() => change(next)}>
+              {label}
+            </button>
+          )
+        })}
       </div>
       <p className="note">{control.note}</p>
     </>

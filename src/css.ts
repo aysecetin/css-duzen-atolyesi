@@ -1,3 +1,4 @@
+import { areaRows } from './areas'
 import { SPEC, initialValues } from './spec'
 import type { Control, Mode, Values } from './spec'
 
@@ -33,8 +34,14 @@ export function itemDecls(mode: Mode, values: Values | undefined): Decl[] {
   return declarations(SPEC[mode].item, { ...initialValues(SPEC[mode].item), ...values })
 }
 
+/** grid-template-areas çizimi, şekli görünsün diye satır satır yazılır. */
+function format(prop: string, value: string): string {
+  const rows = prop === 'grid-template-areas' ? areaRows(value) : null
+  return rows?.length ? rows.map((r) => `\n    "${r}"`).join('') : ` ${value}`
+}
+
 function block(selector: string, decls: Decl[]): string {
-  const body = decls.map(([p, v]) => `  ${p}: ${v};`).join('\n')
+  const body = decls.map(([p, v]) => `  ${p}:${format(p, v)};`).join('\n')
   return `${selector} {\n${body}\n}`
 }
 
